@@ -4,7 +4,7 @@ English | [中文](README-zh.md)
 
 A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
-[`browser.min.js`](browser.min.js) is only **888 Bytes**.
+[`browser.min.js`](browser.min.js) is only **893 Bytes**.
 
 - **Input type**: `string` (UTF‑8), `Uint8Array`, `Uint8ClampedArray`, `Int8Array` or `number[]`
 - **Output type**: hex `string` or bytes `Uint8Array`
@@ -14,7 +14,7 @@ A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
 **Live demo**: https://bddjr.github.io/tinyhmacmd5/
 
-If you need a smaller implementation that targets ECMAScript 2026, see the [`es2026`](https://github.com/bddjr/tinyhmacmd5/tree/es2026) branch.
+This build uses `Uint8Array.prototype.toHex()`. For older runtimes, see the [`main`](https://github.com/bddjr/tinyhmacmd5/tree/main) branch.
 
 > [!WARNING]  
 > MD5 is cryptographically broken and unsafe for security-sensitive applications.  
@@ -24,31 +24,33 @@ If you need a smaller implementation that targets ECMAScript 2026, see the [`es2
 
 ## Benchmark
 
+These results are from the [`main` build](https://github.com/bddjr/tinyhmacmd5/tree/main#benchmark). Run `pnpm benchmark` to measure this ES2026 build locally.
+
 ```
 > pnpm benchmark
 $ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
 Data length: 104857600 chars (100MiB)
 --------------------------------------------------
-tinyhmacmd5     : 374.04 ms
-spark-md5       : 513.18 ms
-js-md5          : 481.65 ms
-crypto-js       : 1667.43 ms
-blueimp-md5     : 3753.25 ms
-node:crypto     : 130.88 ms
+tinyhmacmd5     : 314.72 ms
+spark-md5       : 517.96 ms
+js-md5          : 477.58 ms
+crypto-js       : 1741.24 ms
+blueimp-md5     : 3765.08 ms
+node:crypto     : 128.03 ms
 --------------------------------------------------
 ✅ All pure JS implementations match node:crypto result.
 
 --- Pure 513MiB Test (No prior small tests) ---
-tinyhmacmd5 HMAC-MD5 timer: 1.794s
-node:crypto HMAC-MD5 timer: 550.872ms
-tinyhmacmd5 MD5 timer: 1.786s
-node:crypto MD5 timer: 548.873ms
+tinyhmacmd5 HMAC-MD5 timer: 1.485s
+node:crypto HMAC-MD5 timer: 549.492ms
+tinyhmacmd5 MD5 timer: 1.497s
+node:crypto MD5 timer: 551.134ms
 ```
 
 CPU: i5-10600KF  
 DRAM: 64GiB DDR4 3333MT/s  
-OS: Windows 11 Pro for Workstations 25H2 26200.8737  
-Node.js: v26.8.1
+OS: Windows 11 Pro for Workstations 25H2 26200.9974  
+Node.js: v26.15.1
 
 `tinyhmacmd5` does not simply aim for the smallest possible size.  
 Its goal is to balance code size and runtime performance, so some performance-oriented implementations are intentionally retained.  
@@ -72,18 +74,18 @@ import md5 from "tinyhmacmd5";
 
 You can also use other package managers (e.g. `pnpm` or `yarn`) in place of `npm`.
 
+### UNPKG
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5@es2026"></script>
+```
+
 ### jsDelivr
 
 See https://www.jsdelivr.com/package/npm/tinyhmacmd5
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5@es2026"></script>
-```
-
-### UNPKG
-
-```html
-<script src="https://unpkg.com/tinyhmacmd5@es2026"></script>
 ```
 
 ### cdnjs

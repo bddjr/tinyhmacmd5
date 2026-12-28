@@ -4,14 +4,19 @@ let $Int32Array = Int32Array
 
 let $Uint8Array = Uint8Array
 
-/** MD5 constants cached in memory */
-let K = new $Int32Array(64).map((v, i) => 2 ** 32 * Math.sin(++i % Math.PI))
+// Pack the word index in the high 4 bits and the rotation count in the low 5.
+// JS shifts use only the low 5 bits, so the packed value works as a shift count.
+let steps = new $Int32Array(64)
+let K = steps.map((round, i) => {
+  // Each group of 16 steps selects one nibble of the multiplier and offset.
+  steps[i] = "94/*;72,<50):61+".charCodeAt(i & 3 | (round = i >> 2 & 12))
+    | (i * (0x7351 >> round) + (0x0510 >> round)) << 28
+  return 2 ** 32 * Math.sin(++i % Math.PI)
+})
 
-/** is big-endian */
-let isBE = /** @type {0 | 1} */(new $Uint8Array(K.buffer)[0] & 1)
-
+// steps[0] is 0x00000039: its first byte is nonzero only on little-endian systems.
 /** @type {<T extends { reverse(): T }>(a: T, ..._: any[]) => T} */
-let reverseOnBE = a => isBE ? a.reverse() : a
+let reverseOnBE = new $Uint8Array(steps.buffer)[0] ? a => a : a => a.reverse()
 
 /**
  * Calculate the MD5 of an Int32Array of little-endian words, and a byte length.
@@ -26,8 +31,8 @@ let wordsMD5 = ((
   // var:
   i = 0,
   j = 1732584193,
-  cnt = 271733878,
-  output = $Int32Array.of(j, ~cnt, ~j, cnt),
+  step = 271733878,
+  output = $Int32Array.of(j, ~step, ~j, step),
   xLen = x.length,
 ) => {
   // append padding
@@ -39,34 +44,22 @@ let wordsMD5 = ((
   for (; i < xLen; i += 16) {
     // Avoid array destructuring, as invoking the iterator protocol hurts performance.
     let { 0: a, 1: b, 2: c, 3: d } = output
-    for (l = j = 0; l < 16; l += 4) {
-      for (
-        let mul = 0x7351 >> l, add = 0x0510 >> l
-        ; j < 4 * l + 16
-        ; b = 0 | (
-          (
-            (a += (
-              K[j] +
-              (c ^ (
-                l > 4
-                  ? l > 8
-                    ? b | ~d       // Round 4: I
-                    : b ^ d        // Round 3: H
-                  : l
-                    ? d & (b ^ c)  // Round 2: G
-                    : ~b & (c ^ d) // Round 1: F
-              )) +
-              x[i + (j++ * mul + add & 15)]
-            )) >>> cnt | a << 32 - cnt // Keep `32 -` so JS engines can recognize bit rotation (ROR).
-          ) + (
-            a = d,
-            d = c,
-            c = b
-          )
-        )
-      ) {
-        cnt = "94/*;72,<50):61+".charCodeAt(j & 3 | l)
-      }
+    for (
+      j = 0; j < 64;
+      // Keep 32 - step so JS engines can recognize bit rotation (ROR).
+      b = 0 | (a >>> step | a << 32 - step) + (a = d, d = c, c = b)
+    ) {
+      step = steps[j]
+      // After reading K, j is the one-based step number.
+      a += K[j++] + (c ^ (
+        j > 32
+          ? j > 48
+            ? b | ~d       // Round 4: I
+            : b ^ d        // Round 3: H
+          : j > 16
+            ? d & (b ^ c)  // Round 2: G
+            : ~b & (c ^ d) // Round 1: F
+      )) + x[i + (step >>> 28)]
     }
     output[0] += a
     output[1] += b
@@ -79,7 +72,7 @@ let wordsMD5 = ((
 /** @typedef {string | Uint8Array | Uint8ClampedArray | Int8Array | number[]} Input */
 
 /**
- * Convert bytes to an Int32Array of little-endian words
+ * Return little-endian words and the byte length including the optional HMAC prefix.
  *
  * @type {(input: Input, padLen: number) => [Int32Array<ArrayBuffer>, number]}
  * @param padLen pad byte-length (0 or 64)
@@ -88,13 +81,13 @@ let inputToWords = ((
   input,
   padLen,
   // var:
-  byteLen = (
+  byteLen = padLen + (
     // Don't replace the type check below with something like `input.big`; it's unreliable.
     typeof input == 'string'
       ? input = new TextEncoder().encode(input)
       : input
   ).length,
-  outputBytes = new $Uint8Array(padLen + byteLen + 72 - (byteLen + 8 & 63)),
+  outputBytes = new $Uint8Array(byteLen + 72 - (byteLen + 8 & 63)),
 ) =>
   [
     reverseOnBE(
@@ -134,7 +127,7 @@ let md5 = (data, key, raw) => {
       // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
       opad[--i] = 0x6a6a6a6a ^ (bdata[i] = 0x36363636 ^ bkey[i])
     }
-    opad.set(wordsMD5(bdata, 64 + dataByteLen), 16)
+    opad.set(wordsMD5(bdata, dataByteLen), 16)
     bdata = opad
     dataByteLen = 80
   }
