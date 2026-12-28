@@ -144,7 +144,7 @@ let md5 = (
     dataByteLen = 80
   }
 
-  temp = toLE($Uint8Array, wordsMD5(temp || bdata, dataByteLen))
+  temp = toLE($Uint8Array, wordsMD5(/** @type {false | Int32Array<ArrayBuffer>} */(temp) || bdata, dataByteLen))
   return raw
     ? temp
     : temp.reduce((p, v) => (v < 16 ? p + 0 : p) + v.toString(16), "")
