@@ -16,8 +16,12 @@ let K = new $Int32Array(128).map((round, i) => i < 64
 )
 
 // K[64] is 0x00000019: its first byte is nonzero only on little-endian systems.
-/** @type {<T extends { reverse(): T }>(a: T, ..._: any[]) => T} */
+/** @type {<T extends { reverse(): T }>(a: T) => T} */
 let reverseOnBE = new $Uint8Array(K.buffer)[256] ? a => a : a => a.reverse()
+
+// Reversing both views swaps the bytes within each word on big-endian systems.
+/** @type {<T extends { reverse(): T }>(T: new (buffer: ArrayBuffer) => T, a: Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>, _?: void) => T} */
+let toLE = (T, a) => reverseOnBE(new T(reverseOnBE(a).buffer))
 
 /**
  * Calculate the MD5 of an Int32Array of little-endian words, and a byte length.
@@ -91,10 +95,11 @@ let inputToWords = ((
   outputBytes = new $Uint8Array(byteLen + 72 - (byteLen + 8 & 63)),
 ) =>
   [
-    reverseOnBE(
-      new $Int32Array(outputBytes.buffer),
-      outputBytes.set(/** @type {Exclude<Input, string>} */(input), padLen),
-      reverseOnBE(outputBytes)
+    toLE(
+      $Int32Array,
+      outputBytes,
+      // Arguments are evaluated before toLE converts the populated buffer.
+      outputBytes.set(/** @type {Exclude<Input, string>} */(input), padLen)
     ),
     byteLen
   ]
@@ -106,43 +111,44 @@ let inputToWords = ((
  * By default, returns the hash as a lowercase hexadecimal string.  
  * If `raw` is true, returns a Uint8Array.  
  *
- * @param {Input} data The input data to hash. Strings are UTF‑8 encoded.
- * @param {Input | null} [key] Optional HMAC key. When given, HMAC‑MD5 is calculated instead of plain MD5.
- * @param {boolean} [raw] If true, the hash is returned as raw bytes (Uint8Array); otherwise, as a hex string.
+ * @type {(data: Input, key?: Input | null, raw?: boolean) => string | Uint8Array<ArrayBuffer>}
+ * @param data The input data to hash. Strings are UTF‑8 encoded.
+ * @param [key] Optional HMAC key. When given, HMAC‑MD5 is calculated instead of plain MD5.
+ * @param [raw] If true, the hash is returned as raw bytes (Uint8Array); otherwise, as a hex string.
  * @returns {string | Uint8Array<ArrayBuffer>} The MD5 (or HMAC‑MD5) digest, either as a hex string or a Uint8Array.
  */
-let md5 = (data, key, raw) => {
+let md5 = (
+/**
+ * @param {Input | number} data
+ * @param {Input | Int32Array<ArrayBuffer> | null} [key]
+ * @param {boolean} [raw]
+ */
+(data, key, raw) => {
   // Do not use parameter defaults to declare variables in public functions.
-  /** @type {boolean | Uint8Array<ArrayBuffer>} */
+  /** @type {boolean | Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>} */
   var temp = key != null
-    , [bdata, dataByteLen] = inputToWords(data, /** @type {*} */(temp) * 64)
+    , [bdata, dataByteLen] = inputToWords(/** @type {Input} */(data), /** @type {*} */(temp) * 64)
 
   if (temp) {
-    // HMAC
-    let [bkey, i] = inputToWords(key, 0)
-      , opad = new $Int32Array(32)
-    if (i > 64) {
-      bkey = wordsMD5(bkey, i)
+    // Reuse data for the key length and pad index, and temp for the outer pad.
+    [key, data] = inputToWords(/** @type {Input} */(key), 0)
+    temp = new $Int32Array(32)
+    if (data > 64) {
+      key = wordsMD5(key, data)
     }
-    for (i = 16; i;) {
+    for (data = 16; data;) {
       // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
-      opad[--i] = 0x6a6a6a6a ^ (bdata[i] = 0x36363636 ^ bkey[i])
+      temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ key[data])
     }
-    opad.set(wordsMD5(bdata, dataByteLen), 16)
-    bdata = opad
+    temp.set(wordsMD5(bdata, dataByteLen), 16)
+    bdata = temp
     dataByteLen = 80
   }
 
-  temp = reverseOnBE(
-    new $Uint8Array(
-      reverseOnBE(
-        wordsMD5(bdata, dataByteLen)
-      ).buffer
-    )
-  )
+  temp = toLE($Uint8Array, wordsMD5(bdata, dataByteLen))
   return raw
     ? temp
     : temp.reduce((p, v) => (v < 16 ? p + 0 : p) + v.toString(16), "")
-}
+})
 
 export default md5

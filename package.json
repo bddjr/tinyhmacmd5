@@ -1,7 +1,7 @@
 {
   "name": "tinyhmacmd5",
   "version": "0.6.0",
-  "description": "A tiny (924 Bytes), fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.",
+  "description": "A tiny (920 Bytes), fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.",
   "author": "bddjr",
   "license": "Unlicense",
   "type": "module",
