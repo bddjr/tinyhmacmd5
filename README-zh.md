@@ -29,26 +29,26 @@
 $ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
 Data length: 104857600 chars (100MiB)
 --------------------------------------------------
-tinyhmacmd5     : 374.04 ms
-spark-md5       : 513.18 ms
-js-md5          : 481.65 ms
-crypto-js       : 1667.43 ms
-blueimp-md5     : 3753.25 ms
-node:crypto     : 130.88 ms
+tinyhmacmd5     : 314.72 ms
+spark-md5       : 517.96 ms
+js-md5          : 477.58 ms
+crypto-js       : 1741.24 ms
+blueimp-md5     : 3765.08 ms
+node:crypto     : 128.03 ms
 --------------------------------------------------
 ✅ All pure JS implementations match node:crypto result.
 
 --- Pure 513MiB Test (No prior small tests) ---
-tinyhmacmd5 HMAC-MD5 timer: 1.794s
-node:crypto HMAC-MD5 timer: 550.872ms
-tinyhmacmd5 MD5 timer: 1.786s
-node:crypto MD5 timer: 548.873ms
+tinyhmacmd5 HMAC-MD5 timer: 1.485s
+node:crypto HMAC-MD5 timer: 549.492ms
+tinyhmacmd5 MD5 timer: 1.497s
+node:crypto MD5 timer: 551.134ms
 ```
 
 CPU: i5-10600KF  
 DRAM: 64GiB DDR4 3333MT/s  
-OS: Windows 11 专业工作站版 25H2 26200.8737  
-Node.js: v26.8.1
+OS: Windows 11 专业工作站版 25H2 26200.9974  
+Node.js: v26.15.1
 
 `tinyhmacmd5` 并不是单纯追求“越小越好”。  
 它的目标是在代码体积和运行性能之间取得平衡，因此会主动保留一些对性能有帮助的实现，最终体积不是理论上最小的。
