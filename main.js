@@ -4,19 +4,19 @@ let $Int32Array = Int32Array
 
 let $Uint8Array = Uint8Array
 
-// Pack the word index in the high 4 bits and the rotation count in the low 5.
+// K[0..63]: MD5 constants.
+// K[64..127]: word index in the high 4 bits, rotation count in the low 5.
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
-let steps = new $Int32Array(64)
-let K = steps.map((round, i) => {
-  // Each group of 16 steps selects one nibble of the multiplier and offset.
-  steps[i] = "94/*;72,<50):61+".charCodeAt(i & 3 | (round = i >> 2 & 12))
+let K = new $Int32Array(128).map((round, i) => i < 64
+  ? 2 ** 32 * Math.sin(++i % Math.PI)
+  // Only the low 6 bits of i affect the packed step, so the offset of 64 drops out.
+  : "94/*;72,<50):61+".charCodeAt(i & 3 | (round = i >> 2 & 12))
     | (i * (0x7351 >> round) + (0x0510 >> round)) << 28
-  return 2 ** 32 * Math.sin(++i % Math.PI)
-})
+)
 
-// steps[0] is 0x00000039: its first byte is nonzero only on little-endian systems.
+// K[64] is 0x00000039: its first byte is nonzero only on little-endian systems.
 /** @type {<T extends { reverse(): T }>(a: T, ..._: any[]) => T} */
-let reverseOnBE = new $Uint8Array(steps.buffer)[0] ? a => a : a => a.reverse()
+let reverseOnBE = new $Uint8Array(K.buffer)[256] ? a => a : a => a.reverse()
 
 /**
  * Calculate the MD5 of an Int32Array of little-endian words, and a byte length.
@@ -49,8 +49,8 @@ let wordsMD5 = ((
       // Keep 32 - step so JS engines can recognize bit rotation (ROR).
       b = 0 | (a >>> step | a << 32 - step) + (a = d, d = c, c = b)
     ) {
-      step = steps[j]
-      // After reading K, j is the one-based step number.
+      step = K[64 + j]
+      // After reading the constant, j is the one-based step number.
       a += K[j++] + (c ^ (
         j > 32
           ? j > 48
