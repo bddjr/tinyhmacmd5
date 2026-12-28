@@ -72,18 +72,18 @@ import md5 from "tinyhmacmd5";
 
 You can also use other package managers (e.g. `pnpm` or `yarn`) in place of `npm`.
 
+### UNPKG
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5"></script>
+```
+
 ### jsDelivr
 
 See https://www.jsdelivr.com/package/npm/tinyhmacmd5
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5"></script>
-```
-
-### UNPKG
-
-```html
-<script src="https://unpkg.com/tinyhmacmd5"></script>
 ```
 
 ### cdnjs

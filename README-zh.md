@@ -71,18 +71,18 @@ import md5 from "tinyhmacmd5";
 
 你也可以使用其它包管理器（例如 `pnpm` 或 `yarn`）代替 `npm` 。
 
+### UNPKG
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5"></script>
+```
+
 ### jsDelivr
 
 详见 https://www.jsdelivr.com/package/npm/tinyhmacmd5
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5"></script>
-```
-
-### UNPKG
-
-```html
-<script src="https://unpkg.com/tinyhmacmd5"></script>
 ```
 
 ### cdnjs
