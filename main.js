@@ -9,13 +9,14 @@ let $Uint8Array = Uint8Array
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
 let K = new $Int32Array(128).map((round, i) => i < 64
   ? 2 ** 32 * Math.sin(++i % Math.PI)
-  // Concatenate 2 and a digit (24..28), then subtract 0, 5, 10 or 15 to get the rotation.
-  : /** @type {*} */(2 + "5555788786646776"[i & 3 | (round = i / 4 & 12)]) - i % 4 * 5
-    // For round = 0, 4, 8, 12 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
-    | (i * (1 | 1 + round % 7) + round % 6 * 7 % 9) << 28
+  // The final OR truncates 4 + (i % 4) * 5.4 to the column minima 4, 9, 14, 20.
+  // Each byte packs one column of 2-bit corrections, one per round.
+  : 4 + (0x274a3727 >> (8 * i - 2 * (round = i >> 4)) & 3) + i % 4 * 5.4
+    // For round = 4, 5, 6, 7 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
+    | (i * (1 | 69 % round) + 8 % round * round % 7) << 28
 )
 
-// K[64] is 0x00000019: its first byte is nonzero only on little-endian systems.
+// K[64] is 0x00000007: its first byte is nonzero only on little-endian systems.
 /** @type {<T extends { reverse(): T }>(a: T) => T} */
 let reverseOnBE = new $Uint8Array(K.buffer)[256] ? a => a : a => a.reverse()
 
@@ -51,8 +52,8 @@ let wordsMD5 = ((
     let { 0: a, 1: b, 2: c, 3: d } = output
     for (
       j = 0; j < 64;
-      // Keep 32 - step so JS engines can recognize bit rotation (ROR).
-      b = 0 | (a >>> step | a << 32 - step) + (a = d, d = c, c = b)
+      // Keep 32 - step so JS engines can recognize left rotation (ROL).
+      b = 0 | (a << step | a >>> 32 - step) + (a = d, d = c, c = b)
     ) {
       step = K[64 + j]
       // After reading the constant, j is the one-based step number.
