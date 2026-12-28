@@ -9,12 +9,13 @@ let $Uint8Array = Uint8Array
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
 let K = new $Int32Array(128).map((round, i) => i < 64
   ? 2 ** 32 * Math.sin(++i % Math.PI)
-  // Only the low 6 bits of i affect the packed step, so the offset of 64 drops out.
-  : "94/*;72,<50):61+".charCodeAt(i & 3 | (round = i >> 2 & 12))
-    | (i * (0x7351 >> round) + (0x0510 >> round)) << 28
+  // Concatenate 2 and a digit (24..28), then subtract 0, 5, 10 or 15 to get the rotation.
+  : /** @type {*} */(2 + "5555788786646776"[i & 3 | (round = i / 4 & 12)]) - i % 4 * 5
+    // For round = 0, 4, 8, 12 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
+    | (i * (1 | 1 + round % 7) + round % 6 * 7 % 9) << 28
 )
 
-// K[64] is 0x00000039: its first byte is nonzero only on little-endian systems.
+// K[64] is 0x00000019: its first byte is nonzero only on little-endian systems.
 /** @type {<T extends { reverse(): T }>(a: T, ..._: any[]) => T} */
 let reverseOnBE = new $Uint8Array(K.buffer)[256] ? a => a : a => a.reverse()
 
