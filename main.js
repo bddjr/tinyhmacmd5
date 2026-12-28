@@ -9,9 +9,10 @@ let $Uint8Array = Uint8Array
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
 let K = new $Int32Array(128).map((round, i) => i < 64
   ? 2 ** 32 * Math.sin(++i % Math.PI)
-  // The final OR truncates 4 + (i % 4) * 5.4 to the column minima 4, 9, 14, 20.
-  // Each byte packs one column of 2-bit corrections, one per round.
-  : 4 + (0x274a3727 >> (8 * i - 2 * (round = i >> 4)) & 3) + i % 4 * 5.4
+  // The final OR truncates 7 + (i % 4) * 5.4 to the column maxima 7, 12, 17, 23.
+  // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
+  // to subtract in each round: 0001, 2333, 3110, 1222.
+  : 7 - (7331865331 / (round = i >> 4) >> 8 * i & 3) + i % 4 * 5.4
     // For round = 4, 5, 6, 7 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
     | (i * (1 | 69 % round) + 8 % round * round % 7) << 28
 )
