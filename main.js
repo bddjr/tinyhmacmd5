@@ -141,7 +141,7 @@ let md5 = (data, key, raw) => {
   )
   return raw
     ? temp
-    : temp.reduce((p, v) => p + (v >> 4 && "") + v.toString(16), "")
+    : temp.reduce((p, v) => (v < 16 ? p + 0 : p) + v.toString(16), "")
 }
 
 export default md5
