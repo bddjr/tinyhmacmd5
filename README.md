@@ -31,20 +31,20 @@ These results are from the [`main` build](https://github.com/bddjr/tinyhmacmd5/t
 $ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
 Data length: 104857600 chars (100MiB)
 --------------------------------------------------
-tinyhmacmd5     : 314.72 ms
-spark-md5       : 517.96 ms
-js-md5          : 477.58 ms
-crypto-js       : 1741.24 ms
-blueimp-md5     : 3765.08 ms
-node:crypto     : 128.03 ms
+tinyhmacmd5     : 303.09 ms
+spark-md5       : 522.01 ms
+js-md5          : 478.65 ms
+crypto-js       : 1730.93 ms
+blueimp-md5     : 3830.48 ms
+node:crypto     : 130.03 ms
 --------------------------------------------------
 ✅ All pure JS implementations match node:crypto result.
 
 --- Pure 513MiB Test (No prior small tests) ---
-tinyhmacmd5 HMAC-MD5 timer: 1.485s
-node:crypto HMAC-MD5 timer: 549.492ms
-tinyhmacmd5 MD5 timer: 1.497s
-node:crypto MD5 timer: 551.134ms
+tinyhmacmd5 HMAC-MD5 timer: 1.432s
+node:crypto HMAC-MD5 timer: 548.082ms
+tinyhmacmd5 MD5 timer: 1.434s
+node:crypto MD5 timer: 550.555ms
 ```
 
 CPU: i5-10600KF  
