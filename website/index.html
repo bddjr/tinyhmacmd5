@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://bddjr.github.io/tinyhmacmd5/">
     <meta name="description" content="Calculate MD5 and HMAC-MD5 hashes of text and files in your browser with tinyhmacmd5, an 861-byte ES2026 library.">
     <meta name="color-scheme" content="light dark">
-    <script id="browser-script" src="./browser.min.js" defer></script>
+    <script id="browser-script">{let e=Int32Array,r=Uint8Array,t=33686018,n=new e(128).map((e,r)=>(e=r>>4)<4?2**32*Math.sin(~r%Math.PI):7-(7331865331/e>>8*r&3)+r%4*5.4|311%~e*r-932/e%9<<28),f=new r(n.buffer)[40]?e=>e:e=>e.reverse(),o=(e,r)=>f(new e(f(r).buffer)),a=(r,f,o=8,a=121*t/15,w=68*t^a,s=e.of(~w,~a,w,a),h=r.length)=>{for(r[h-1]=f/2**29,r[(f-f%4)/4]|=128<<(r[h-2]=f<<3);o<h;o+=16){let{0:e,1:t,2:f,3:h}=s;for(w=0;w<64;t=0|(e<<a|e>>>32-a)+(e=h,h=f,f=t))a=n[64+w],e-=n[w++]-(f^(w>32?w>48?t|~h:t^h:w>16?h&(t^f):~t&(f^h)))-r[o+(a>>28)];s[0]+=e,s[1]+=t,s[2]+=f,s[3]+=h}return s},w=(t,n,f=n+((typeof t)[2]>"o"?t=(new TextEncoder).encode(t):t).length,a=new r(f+72-(f+8&63)))=>[o(e,a,a.set(t,n)),f];var md5=(n,f,s)=>{var h=f!=h,[l,u]=w(n,64*h);if(h){for([f,n]=w(f,0),(h=new e(32)).set(n>64?a(f,n):f),n=16;n;)l[--n]=53*t^(h[n]^=46*t);h.set(a(l,u),16),u=80}return h=o(r,a(h||l,u)),s?h:h.toHex()}}</script>
     <style>
         :root {
             color-scheme: light;
@@ -69,7 +69,7 @@
         .row { justify-content: space-between; }
         header { background: var(--panel); border-bottom: 1px solid var(--line); }
         header > div { min-height: 72px; }
-        .brand { font-size: 19px; font-weight: 700; letter-spacing: -.6px; gap: 11px; }
+        .brand { font: 600 19px/1.2 var(--mono); letter-spacing: .015em; gap: 11px; }
         nav.row { gap: 22px; }
         nav button { min-height: 36px; }
         nav svg { width: 19px; height: 19px; }
@@ -112,13 +112,27 @@
             border-width: 0 2px 2px 0;
             transform: rotate(45deg);
         }
-        .intro { position: relative; padding: 44px 0; }
-        h1 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.2; letter-spacing: -.045em; }
-        h1 span { color: var(--accent); white-space: nowrap; }
-        .intro p { color: var(--muted); margin-top: 14px; max-width: 61%; font-size: 16px; line-height: 1.65; }
+        .intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 40px 0; }
+        h1 {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: clamp(34px, 4.3vw, 50px);
+            line-height: 1.15;
+            letter-spacing: -.045em;
+        }
+        h1 span { display: block; margin-top: 5px; color: var(--ink); white-space: nowrap; }
+        h1 .brand-name {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font: 600 24px/1.2 var(--mono);
+            letter-spacing: .015em;
+        }
+        h1 .size-line { color: var(--accent); }
+        h1 .tagline { font-size: .66em; line-height: 1.3; letter-spacing: -.025em; }
+        .intro-copy p { color: var(--muted); margin-top: 18px; font-size: 16px; line-height: 1.65; }
         .intro .note { display: flex; gap: 8px; margin-top: 10px; font-size: 14px; }
-        #wave { position: absolute; width: 35%; height: 160px; top: 50%; right: 0; transform: translateY(-50%); color: var(--accent); }
-        #wave, #notice { pointer-events: none; }
+        #notice { pointer-events: none; }
         code, pre { font-family: var(--mono); }
         .section-title { margin-bottom: 16px; }
         .section-title h2, article h2 { font-size: 24px; }
@@ -182,6 +196,23 @@
         .snippet button[aria-pressed="true"], .managers input:checked + span { color: white; box-shadow: inset 0 -2px #3994bc; }
         .snippet :focus-visible, .managers input:focus-visible + span { outline: 2px solid #3994bc; outline-offset: -3px; }
         #installation { margin-bottom: 18px; }
+        #usage .guide > div { min-width: 0; }
+        #usage-modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 4px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--panel);
+        }
+        #usage-modes button { justify-content: center; min-height: 38px; border-radius: 5px; white-space: nowrap; }
+        #usage-modes button:hover { background: var(--well); }
+        #usage-modes button[aria-pressed="true"] { background: var(--blue); color: white; }
+        #example-name { margin-left: 8px; font: 14px system-ui, sans-serif; }
+        #inline-source { word-break: break-all; }
+        #inline-status { padding: 18px; margin: 0; color: #ccc; }
         .managers { display: flex; gap: 8px; }
         .managers label { position: relative; }
         .managers input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -209,21 +240,16 @@
         pre .bracket-0 { color: #ffd700; }
         pre .bracket-1 { color: #da70d6; }
         pre .bracket-2 { color: #179fff; }
-        #browser { align-items: center; }
-        .build-info { max-width: 410px; }
-        .build-info h2 { font-size: 18px; }
-        .build-info strong { display: block; margin: 8px 0 16px; font-size: clamp(44px, 5vw, 64px); letter-spacing: -.05em; line-height: 1.1; color: var(--accent); }
-        .build-info code { font-size: .93em; color: var(--ink); }
-        .build-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 22px; margin-top: 24px; }
-        .build-links a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
-        .build-links a[download] { background: var(--blue); color: white; padding: 11px 16px; border-radius: 7px; }
-        .build-links a[download]:hover { background: var(--hover); text-decoration: none; }
-        #source-panel { width: 100%; max-width: 510px; justify-self: center; }
+        #source-panel { container-type: inline-size; width: calc(51.5ch + 44px); max-width: 100%; font: clamp(12px, 1.25vw, 14px) var(--mono); }
         #source-panel .row { padding-left: 20px; }
         #source-panel .row code { font: 14px system-ui, sans-serif; }
         #source-panel .row code::before { content: "JS"; color: #cbcb41; font: bold 13px var(--mono); margin-right: 9px; }
-        #source-panel pre { font-size: clamp(12px, 1.35vw, 14px); line-height: 1.65; word-break: break-all; font-variant-ligatures: none; }
-        #source-panel p { padding: 20px; margin: 0; color: #ccc; }
+        #source-size { color: #aeb5bd; font: 13px system-ui, sans-serif; white-space: nowrap; }
+        #source-panel pre { font-size: inherit; line-height: 1.45; word-break: break-all; font-variant-ligatures: none; }
+        #source-panel p { display: grid; place-items: center; min-height: calc(18lh + 36px); margin: 0; line-height: 1.45; color: #ccc; }
+        @container (max-width: 420px) {
+            #copy-source span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+        }
         h3 { margin: 0; font-size: 17px; }
         dl { margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
         dt { color: var(--accent); font: 600 15px/1.75 var(--mono); }
@@ -277,25 +303,20 @@
             .workspace { gap: 16px; }
             section { padding: 0 18px 22px; }
             output { font-size: 14px; }
-            #wave { width: 29%; }
-            .intro p { max-width: 68%; }
+            .intro { gap: 24px; }
             .guide { gap: 22px; }
         }
         @media (max-width: 840px) {
             .wrap { max-width: 600px; }
             .workspace { grid-template-columns: 1fr; }
-            .intro { padding: 30px 0; }
-            .intro p { font-size: 15px; max-width: none; }
+            .intro { grid-template-columns: minmax(0, 1fr); padding: 30px 0; }
+            .intro-copy p { font-size: 15px; }
+            #source-panel { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
-            .build-info { max-width: none; }
-            .build-info strong { font-size: 40px; }
-            .build-links { margin-top: 16px; }
-            #source-panel { max-width: none; }
-            #source-panel pre { font-size: 14px; }
             .section-title { flex-wrap: wrap; gap: 6px; }
             article { margin-top: 32px; padding-top: 26px; }
             .section-title h2, article h2 { font-size: 21px; }
-            #wave, nav a span { display: none; }
+            nav a span { display: none; }
             .field { margin-top: 16px; }
             .heading { min-height: 58px; }
             .editor, .drop { height: 104px; }
@@ -315,7 +336,11 @@
             h1 span { display: block; margin-top: 3px; }
             .section-title { align-items: flex-start; flex-direction: column; }
             pre { padding: 16px; font-size: 13px; }
-            #source-panel pre { font-size: 12px; line-height: 1.5; padding: 14px; }
+            #source-panel { width: 100%; font-size: clamp(11px, 3vw, 15px); }
+            #source-panel pre { padding: 14px; }
+            #source-panel p { min-height: calc(18lh + 28px); }
+            #usage-modes button { font-size: 13px; }
+            #source-panel .row { padding-inline: 12px 6px; }
             dl { gap: 10px; }
             section { padding-inline: 15px; }
             textarea { font-size: 16px; }
@@ -324,6 +349,8 @@
             .switch span { padding-inline: 9px; }
         }
         @media (max-width: 375px) {
+            #source-panel .row code::before { display: none; }
+            #source-size { font-size: 12px; }
             h1 { font-size: 8vw; }
             nav.row { gap: 10px; }
             .brand img { display: none; }
@@ -341,7 +368,7 @@
         <div class="wrap row">
             <div class="brand">
                 <img src="./favicon.svg" width="34" height="34" alt="">
-                Tiny HMAC MD5
+                tinyhmacmd5
             </div>
             <nav class="row">
                 <a href="https://github.com/bddjr/tinyhmacmd5/tree/es2026" target="_blank" rel="noopener" aria-label="GitHub">
@@ -381,13 +408,31 @@
     </header>
     <main class="wrap">
         <div class="intro">
-            <h1>MD5 &amp; HMAC-MD5 <span data-zh="仅 861 字节">in 861 bytes</span></h1>
-            <p data-zh="小巧、快速、可靠的 MD5 与 HMAC-MD5 的 JavaScript 实现。">A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.</p>
-            <p class="note">
-                <span aria-hidden="true">⚠️</span>
-                <span data-zh="MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。">MD5 is unsafe for security-sensitive applications. Do not use it for password storage, digital signatures or certificate verification.</span>
-            </p>
-            <canvas id="wave" width="720" height="320" aria-hidden="true"></canvas>
+            <div class="intro-copy">
+                <h1>
+                    <span class="brand-name">tinyhmacmd5</span>
+                    <span class="size-line" data-zh="仅 861 字节">in 861 bytes</span>
+                    <span class="tagline" data-zh="实现 MD5 和 HMAC-MD5">implements MD5 and HMAC-MD5</span>
+                </h1>
+                <p data-zh="小巧、快速、可靠的 MD5 与 HMAC-MD5 的 JavaScript 实现。">A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.</p>
+                <p class="note">
+                    <span aria-hidden="true">⚠️</span>
+                    <span data-zh="MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。">MD5 is unsafe for security-sensitive applications. Do not use it for password storage, digital signatures or certificate verification.</span>
+                </p>
+            </div>
+            <div class="snippet" id="source-panel">
+                <div class="row">
+                    <code>browser.min.js</code>
+                    <span id="source-size"><span id="source-grid">51 × 18</span><span id="source-total" hidden> · <span id="source-count"></span> <span data-zh="字">chars</span></span></span>
+                    <button id="copy-source" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
+                        <span data-zh="复制代码">Copy code</span>
+                    </button>
+                </div>
+                <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
+                <p id="source-error" hidden data-zh="无法加载代码预览。">Code preview unavailable.</p>
+                <pre hidden><code id="source-code"></code></pre>
+            </div>
         </div>
         <div class="row section-title" id="demo">
             <h2 data-zh="在线试用">Live demo</h2>
@@ -419,43 +464,19 @@
                 </div>
             </section>
         </div>
-        <article id="browser" class="guide">
-            <div class="build-info">
-                <h2 data-zh="浏览器版完整代码">Full browser build</h2>
-                <strong id="source-size" hidden><span id="byte-count"></span> <span data-zh="字节">bytes</span></strong>
-                <p data-zh="这就是上方试用区使用的全部库代码，无需其他依赖。">This is the entire library behind the live demo. It has no dependencies.</p>
-                <p><span data-zh="复制代码，粘贴到 HTML 的 ">Paste the code into a </span><code>&lt;script&gt;</code><span data-zh=" 标签中，或下载文件在本地引用，即可调用 "> tag or download the file and load it locally. Then call </span><code>md5()</code><span data-zh="。">.</span></p>
-                <div class="build-links">
-                    <a href="./browser.min.js" download>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-                        <span data-zh="下载 browser.min.js">Download browser.min.js</span>
-                    </a>
-                    <a href="./browser.min.js" target="_blank" rel="noopener" data-zh="打开文件 ↗">Open file ↗</a>
-                </div>
-            </div>
-            <div class="snippet" id="source-panel">
-                <div class="row">
-                    <code>browser.min.js</code>
-                    <button id="copy-source" disabled>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
-                        <span data-zh="复制代码">Copy code</span>
-                    </button>
-                </div>
-                <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
-                <p id="source-error" hidden data-zh="无法预览代码，请直接打开或下载文件。">Preview unavailable. Open or download the file to view the code.</p>
-                <pre hidden><code id="source-code"></code></pre>
-            </div>
-        </article>
         <article id="usage">
-            <div class="row section-title">
-                <h2 data-zh="快速上手">Quick start</h2>
-            </div>
+            <h2 class="section-title" id="usage-title" data-zh="快速上手">Quick start</h2>
             <div class="guide">
                 <div>
+                    <div id="usage-modes" role="group" aria-labelledby="usage-title">
+                        <button id="module" aria-pressed="true" data-zh="ES 模块">ES module</button>
+                        <button id="cdn" aria-pressed="false" data-zh="浏览器">Browser</button>
+                        <button id="inline" aria-pressed="false" data-zh="直接嵌入">Inline</button>
+                    </div>
                     <div class="snippet" id="installation">
                         <div class="row">
                             <div class="managers" id="managers" role="radiogroup" aria-label="Package manager">
-                                <label><input type="radio" name="manager" value="npm install" checked><span>npm</span></label>
+                                <label><input type="radio" name="manager" value="npm i" checked><span>npm</span></label>
                                 <label><input type="radio" name="manager" value="pnpm add"><span>pnpm</span></label>
                                 <label><input type="radio" name="manager" value="yarn add"><span>Yarn</span></label>
                                 <label><input type="radio" name="manager" value="bun add"><span>Bun</span></label>
@@ -464,19 +485,24 @@
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
                             </button>
                         </div>
-                        <pre><code id="command" aria-live="polite">npm install tinyhmacmd5@es2026</code></pre>
+                        <pre><code id="command" aria-live="polite">npm i tinyhmacmd5@es2026</code></pre>
                     </div>
                     <div class="snippet">
                         <div class="row">
-                            <button id="module" aria-pressed="true" data-zh="ES 模块">ES module</button>
-                            <button id="cdn" aria-pressed="false" data-zh="浏览器">Browser</button>
+                            <span id="example-name">example.js</span>
+                            <div class="managers" id="providers" role="radiogroup" aria-label="CDN" hidden>
+                                <label><input type="radio" name="provider" value="https://unpkg.com/" checked><span>UNPKG</span></label>
+                                <label><input type="radio" name="provider" value="https://cdn.jsdelivr.net/npm/"><span>jsDelivr</span></label>
+                            </div>
                             <button id="copy-code">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
                                 <span data-zh="复制代码">Copy code</span>
                             </button>
                         </div>
-                        <pre><code id="example"><span id="import">import md5 from "tinyhmacmd5";</span><span id="script-open" hidden>&lt;<span class="tag">script</span> <span class="attribute">src</span><span class="separator">=</span><span class="string">"https://unpkg.com/tinyhmacmd5@es2026"</span>&gt;&lt;/<span class="tag">script</span>&gt;
-&lt;<span class="tag">script</span>&gt;</span><span id="example-js">
+                        <p id="inline-status" hidden></p>
+                        <pre><code id="example"><span id="import">import md5 from "tinyhmacmd5";</span><span id="script-open" hidden>&lt;<span class="tag">script</span> <span class="attribute">src</span><span class="separator">=</span><span class="string" id="cdn-url">"https://unpkg.com/tinyhmacmd5@es2026"</span>&gt;&lt;/<span class="tag">script</span>&gt;
+&lt;<span class="tag">script</span>&gt;</span><span id="inline-source" hidden><span class="comment">// https://npmjs.com/tinyhmacmd5</span>
+<span id="inline-code"></span></span><span id="example-js">
 
 md5("abc");
 // 900150983cd24fb0d6963f7d28e17f72
@@ -489,7 +515,8 @@ md5(Uint8Array.of(1, 2, 3), null, true);
 &lt;/<span class="tag">script</span>&gt;</span></code></pre>
                     </div>
                     <p id="module-help" data-zh="安装后，在 JavaScript 或 TypeScript 模块中导入默认函数。">After installation, import the default function in your JavaScript or TypeScript module.</p>
-                    <p id="cdn-help" hidden data-zh="在 HTML 中通过 UNPKG 加载脚本，或下载 browser.min.js 并在本地引用。脚本会定义全局函数 md5。">Use UNPKG in your HTML or serve the downloaded browser.min.js locally. The script defines a global md5 function.</p>
+                    <p id="cdn-help" hidden data-zh="将这段 HTML 粘贴到页面中。第一个脚本加载库，第二个脚本调用全局函数 md5。">Paste this HTML into your page. The first script loads the library, and the second calls the global md5 function.</p>
+                    <p id="inline-help" hidden data-zh="把 browser.min.js 放在脚本最前面，它会用 var 定义 md5 函数。首行的来源注释可以省略。">Put browser.min.js at the start of your script. It defines md5 using var. The source comment on the first line is optional.</p>
                 </div>
                 <div>
                     <h3><code>md5(data, key?, raw?)</code></h3>
@@ -669,7 +696,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         const message = createInput('data', 'Message', '消息', 'The quick brown fox jumps over the lazy dog')
         const key = createInput('key', 'HMAC key', 'HMAC 密钥', 'HMAC key 🔑')
 
-        // File I/O and worker startup are outside the measured interval.
+        // File I/O is outside the measured interval.
         async function calculate(data, secret) {
             function read(input) {
                 if (input == null || typeof input === 'string') return input
@@ -786,30 +813,65 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         async function previewSource() {
             const code = $('source-code')
             try {
-                const response = await fetch($('browser-script').src, { cache: 'force-cache' })
-                if (!response.ok) throw new Error(response.statusText)
-                const file = await response.blob()
-                const source = await file.text()
+                const source = $('browser-script').textContent
                 if (!source || source.trimStart().startsWith('<')) throw new Error('Invalid script')
                 highlight(code, source)
-                $('byte-count').textContent = file.size
-                $('source-size').hidden = code.parentElement.hidden = false
+                $('source-count').textContent = source.length
+                $('source-total').hidden = code.parentElement.hidden = false
+                // Measure the wrapped monospace text without inserting line breaks into the source.
+                const glyph = document.createRange()
+                const first = document.createTreeWalker(code, NodeFilter.SHOW_TEXT).nextNode()
+                glyph.setStart(first, 0)
+                glyph.setEnd(first, 1)
+                new ResizeObserver(([entry]) => {
+                    const width = glyph.getBoundingClientRect().width
+                    if (!width) return
+                    const columns = Math.round(code.getBoundingClientRect().width / width)
+                    const rows = Math.round(entry.contentRect.height / parseFloat(getComputedStyle(code).lineHeight))
+                    $('source-grid').textContent = columns + ' × ' + rows
+                }).observe(code.parentElement)
                 $('copy-source').disabled = false
             } catch {
+                $('source-size').hidden = true
                 $('source-error').hidden = false
             } finally {
                 $('source-loading').hidden = true
+                updateInline()
             }
         }
         document.addEventListener('DOMContentLoaded', previewSource)
-        function setExample(cdn) {
-            $('module').setAttribute('aria-pressed', !cdn)
-            $('cdn').setAttribute('aria-pressed', cdn)
-            $('import').hidden = $('module-help').hidden = cdn
-            $('script-open').hidden = $('script-close').hidden = $('cdn-help').hidden = !cdn
+        function updateInline() {
+            const inline = !$('inline-source').hidden
+            const unavailable = inline && $('copy-source').disabled
+            if (inline && !unavailable && !$('inline-code').hasChildNodes()) {
+                $('inline-code').append($('source-code').cloneNode(true))
+                $('inline-code').firstChild.removeAttribute('id')
+            }
+            $('inline-status').hidden = !unavailable
+            $('example').parentElement.hidden = $('copy-code').disabled = unavailable
+            if (unavailable) $('inline-status').textContent = $('source-loading').hidden
+                ? $('source-error').textContent : $('source-loading').textContent
         }
-        $('module').onclick = () => setExample(false)
-        $('cdn').onclick = () => setExample(true)
+        function updateProvider() {
+            const provider = $('providers').querySelector('input:checked')
+            $('cdn-url').textContent = '"' + provider.value + 'tinyhmacmd5@es2026"'
+        }
+        $('providers').onchange = updateProvider
+        window.addEventListener('pageshow', updateProvider)
+        const modes = $('usage-modes').querySelectorAll('button')
+        for (const button of modes) {
+            button.onclick = () => {
+                for (const mode of modes) {
+                    mode.setAttribute('aria-pressed', mode === button)
+                    $(mode.id + '-help').hidden = mode !== button
+                }
+                $('installation').hidden = $('import').hidden = button.id !== 'module'
+                $('providers').hidden = $('script-open').hidden = $('script-close').hidden = button.id !== 'cdn'
+                $('example-name').hidden = button.id === 'cdn'
+                $('inline-source').hidden = button.id !== 'inline'
+                updateInline()
+            }
+        }
 
         function createResult(id, name) {
             const group = document.createElement('div')
@@ -829,7 +891,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             const timer = $('output-' + id + '-timer')
             const button = $('btn-' + id)
             const copy = group.querySelector('.copy')
-            let result = {}, worker, revision = 0
+            let result = {}, revision = 0
 
             function update() {
                 const { hash, time, error, busy } = result
@@ -846,8 +908,6 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             }
             function clear() {
                 revision++
-                if (worker) worker.terminate()
-                worker = null
                 result = {}
                 update()
             }
@@ -858,8 +918,6 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 const secret = id === 'hmac' ? key.value() : null
                 function finish(value) {
                     if (revision !== current) return
-                    if (worker) worker.terminate()
-                    worker = null
                     result = value
                     update()
                 }
@@ -868,34 +926,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 if (secret === undefined) return finish({ error: 'key' })
                 result = { busy: true }
                 update()
-                function local() {
-                    calculate(data, secret).then(finish, () => finish({ error: 'compute' }))
-                }
-                function large(input) {
-                    return input != null && (typeof input !== 'string' || input.length > 262144)
-                }
-                if (!window.Worker || location.protocol === 'file:' || !(large(data) || large(secret))) return local()
-                const code = `
-                    importScripts(${JSON.stringify(new URL('./browser.min.js', location.href).href)})
-                    ${calculate}
-                    onmessage = ({data}) => calculate(...data).then(
-                        value => postMessage(value),
-                        () => postMessage({ error: 'compute' })
-                    )`
-                let url
-                try {
-                    url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))
-                    worker = new Worker(url)
-                    worker.onmessage = event => finish(event.data)
-                    worker.onerror = () => {
-                        if (revision === current) local()
-                    }
-                    worker.postMessage([data, secret])
-                } catch {
-                    local()
-                } finally {
-                    if (url) URL.revokeObjectURL(url)
-                }
+                calculate(data, secret).then(finish, () => finish({ error: 'compute' }))
             }
 
             button.onclick = run
@@ -917,6 +948,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             $('install').title = tr('Copy install command', '复制安装命令')
             $('install').setAttribute('aria-label', $('install').title)
             $('managers').setAttribute('aria-label', tr('Package manager', '包管理器'))
+            updateInline()
             $('benchmark-source').href = 'https://github.com/bddjr/tinyhmacmd5' + tr('', '/blob/main/README-zh.md') + '#benchmark'
             language.title = tr('Language', '语言')
             language.setAttribute('aria-label', language.title)
@@ -980,27 +1012,8 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             bar.style.setProperty('--elapsed', times[index] / longest * 100 + '%')
         }
 
-        function drawWave() {
-            const canvas = $('wave')
-            const ctx = canvas.getContext('2d')
-            if (!ctx) return
-            ctx.clearRect(0, 0, canvas.width, canvas.height)
-            ctx.fillStyle = getComputedStyle(canvas).color
-            for (let x = 0; x < 720; x += 14) {
-                for (let y = 6; y < 315; y += 14) {
-                    const d = (y - 155 - 76 * Math.sin(x / 93 - 2.5)) / 66
-                    const echo = (y - 155 + 66 * Math.sin(x / 95 - 1.6)) / 46
-                    const intensity = Math.min(x / 180, (720 - x) / 100, 1) *
-                        Math.min(1, Math.exp(-d * d) + .45 * Math.exp(-echo * echo))
-                    const size = 2 + 8 * intensity
-                    ctx.globalAlpha = intensity
-                    ctx.fillRect(x, y, size, size)
-                }
-            }
-        }
         function showTheme() {
             root.classList.toggle('dark', theme.value === 'auto' ? systemDark.matches : theme.value === 'dark')
-            drawWave()
         }
         systemDark.addEventListener('change', () => {
             if (theme.value === 'auto') showTheme()
