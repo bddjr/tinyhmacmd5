@@ -14,8 +14,9 @@ let K = new $Int32Array(128).map((round, i) => (
     // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
     // to subtract in each round: 0001, 2333, 3110, 1222.
     : 7 - (7331865331 / round >> 8 * i & 3) + i % 4 * 5.4
+    // ~round is -(round + 1); the sign of the divisor does not affect JS remainder.
     // For round = 4, 5, 6, 7 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
-    | (i * (1 | 69 % round) + 8 % round * round % 7) << 28
+    | (311 % ~round * i + 8 % round * round % 7) << 28
 ))
 
 // K[64] is 0x00000007: its first byte is nonzero only on little-endian systems.
