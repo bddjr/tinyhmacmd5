@@ -183,7 +183,7 @@
         .run { width: 100%; height: 46px; margin-top: 14px; border-radius: 9px; background: var(--blue); color: white; justify-content: center; gap: 9px; font-weight: 600; }
         .run:enabled:hover { background: var(--hover); color: white; }
         .run:active { transform: translateY(1px); }
-        article { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+        #demo, #usage { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
         article p, dd { color: var(--muted); line-height: 1.75; }
         article a { display: inline; font-size: inherit; color: var(--accent); }
         article a:hover { text-decoration: underline; }
@@ -314,7 +314,7 @@
             #source-panel { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
             .section-title { flex-wrap: wrap; gap: 6px; }
-            article { margin-top: 32px; padding-top: 26px; }
+            #demo, #usage { margin-top: 32px; padding-top: 26px; }
             .section-title h2, article h2 { font-size: 21px; }
             nav a span { display: none; }
             .field { margin-top: 16px; }
@@ -434,6 +434,69 @@
                 <pre hidden><code id="source-code"></code></pre>
             </div>
         </div>
+        <article id="project">
+            <h2 data-zh="项目介绍">About the project</h2>
+            <div class="guide">
+                <div>
+                    <p data-zh="tinyhmacmd5 用纯 JavaScript 实现两种算法，适合在浏览器中核对已有的 MD5 校验值，或对接要求 HMAC-MD5 的旧接口。压缩后的浏览器脚本只有 899 字节，可直接内嵌。">tinyhmacmd5 implements both algorithms in plain JavaScript. Use it to check an existing MD5 checksum or work with a legacy API that requires HMAC-MD5. The minified browser script is 899 bytes and can be embedded inline.</p>
+                </div>
+                <div>
+                    <p data-zh="为了兼顾体积与速度，库在初始化时预计算 64 步的字索引和移位量。处理每个 64 字节的数据块时，只需查表，无须重复计算。">To balance size and speed, the library precomputes word indices and rotations for all 64 steps at startup. Each 64-byte block reuses the same table.</p>
+                    <p data-zh="可在项目根目录运行 pnpm benchmark 复测。下表是项目测试环境的结果，耗时越短越好。">Run pnpm benchmark in the project directory to repeat these tests. The results below are from the project’s test machine. Lower times are better.</p>
+                </div>
+            </div>
+            <div class="row section-title" id="benchmarks">
+                <h3 data-zh="基准测试">Benchmarks</h3>
+                <a id="benchmark-source" href="https://github.com/bddjr/tinyhmacmd5#benchmark" data-zh="查看原始数据 ↗">View source data ↗</a>
+            </div>
+            <div class="guide">
+                <table class="bench">
+                    <caption data-zh="100 MiB 文本 · MD5">100 MiB text · MD5</caption>
+                    <thead>
+                        <tr>
+                            <th colspan="2" scope="col" data-zh="实现">Implementation</th>
+                            <th scope="col" data-zh="耗时（毫秒）">Time (ms)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight"><th scope="row">tinyhmacmd5</th><td class="bar"></td><td>303.09</td></tr>
+                        <tr><th scope="row">spark-md5</th><td class="bar"></td><td>522.01</td></tr>
+                        <tr><th scope="row">js-md5</th><td class="bar"></td><td>478.65</td></tr>
+                        <tr><th scope="row">crypto-js</th><td class="bar"></td><td>1730.93</td></tr>
+                        <tr><th scope="row">blueimp-md5</th><td class="bar"></td><td>3830.48</td></tr>
+                        <tr><th scope="row">node:crypto</th><td class="bar"></td><td>130.03</td></tr>
+                    </tbody>
+                </table>
+                <div>
+                    <table class="bench">
+                        <caption data-zh="513 MiB 字节数组 · 耗时（毫秒）">513 MiB byte array · Time (ms)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" data-zh="实现">Implementation</th>
+                                <th scope="col">MD5</th>
+                                <th scope="col">HMAC-MD5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="highlight"><th scope="row">tinyhmacmd5</th><td>1434</td><td>1432</td></tr>
+                            <tr><th scope="row">node:crypto</th><td>550.555</td><td>548.082</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="bench hardware">
+                        <caption data-zh="测试环境">Test environment</caption>
+                        <tbody>
+                            <tr><th scope="row">CPU</th><td>i5-10600KF</td></tr>
+                            <tr><th scope="row">DRAM</th><td>64GiB DDR4 3333MT/s</td></tr>
+                            <tr>
+                                <th scope="row">OS</th>
+                                <td data-zh="Windows 11 专业工作站版 25H2 26200.9974">Windows 11 Pro for Workstations 25H2 26200.9974</td>
+                            </tr>
+                            <tr><th scope="row">Node.js</th><td>v26.15.1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </article>
         <div class="row section-title" id="demo">
             <h2 data-zh="在线试用">Live demo</h2>
             <p>
@@ -528,69 +591,6 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                         <dt>raw</dt>
                         <dd data-zh="默认返回 32 位小写十六进制字符串。传入 true 则返回包含 16 个字节的 Uint8Array。">By default you get a 32-character lowercase hex string. Set raw to true for a 16-byte Uint8Array.</dd>
                     </dl>
-                </div>
-            </div>
-        </article>
-        <article id="project">
-            <h2 data-zh="项目介绍">About the project</h2>
-            <div class="guide">
-                <div>
-                    <p data-zh="tinyhmacmd5 用纯 JavaScript 实现两种算法，适合在浏览器中核对已有的 MD5 校验值，或对接要求 HMAC-MD5 的旧接口。压缩后的浏览器脚本只有 899 字节，可直接内嵌。">tinyhmacmd5 implements both algorithms in plain JavaScript. Use it to check an existing MD5 checksum or work with a legacy API that requires HMAC-MD5. The minified browser script is 899 bytes and can be embedded inline.</p>
-                </div>
-                <div>
-                    <p data-zh="为了兼顾体积与速度，库在初始化时预计算 64 步的字索引和移位量。处理每个 64 字节的数据块时，只需查表，无须重复计算。">To balance size and speed, the library precomputes word indices and rotations for all 64 steps at startup. Each 64-byte block reuses the same table.</p>
-                    <p data-zh="可在项目根目录运行 pnpm benchmark 复测。下表是项目测试环境的结果，耗时越短越好。">Run pnpm benchmark in the project directory to repeat these tests. The results below are from the project’s test machine. Lower times are better.</p>
-                </div>
-            </div>
-            <div class="row section-title" id="benchmarks">
-                <h3 data-zh="基准测试">Benchmarks</h3>
-                <a id="benchmark-source" href="https://github.com/bddjr/tinyhmacmd5#benchmark" data-zh="查看原始数据 ↗">View source data ↗</a>
-            </div>
-            <div class="guide">
-                <table class="bench">
-                    <caption data-zh="100 MiB 文本 · MD5">100 MiB text · MD5</caption>
-                    <thead>
-                        <tr>
-                            <th colspan="2" scope="col" data-zh="实现">Implementation</th>
-                            <th scope="col" data-zh="耗时（毫秒）">Time (ms)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="highlight"><th scope="row">tinyhmacmd5</th><td class="bar"></td><td>303.09</td></tr>
-                        <tr><th scope="row">spark-md5</th><td class="bar"></td><td>522.01</td></tr>
-                        <tr><th scope="row">js-md5</th><td class="bar"></td><td>478.65</td></tr>
-                        <tr><th scope="row">crypto-js</th><td class="bar"></td><td>1730.93</td></tr>
-                        <tr><th scope="row">blueimp-md5</th><td class="bar"></td><td>3830.48</td></tr>
-                        <tr><th scope="row">node:crypto</th><td class="bar"></td><td>130.03</td></tr>
-                    </tbody>
-                </table>
-                <div>
-                    <table class="bench">
-                        <caption data-zh="513 MiB 字节数组 · 耗时（毫秒）">513 MiB byte array · Time (ms)</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col" data-zh="实现">Implementation</th>
-                                <th scope="col">MD5</th>
-                                <th scope="col">HMAC-MD5</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="highlight"><th scope="row">tinyhmacmd5</th><td>1434</td><td>1432</td></tr>
-                            <tr><th scope="row">node:crypto</th><td>550.555</td><td>548.082</td></tr>
-                        </tbody>
-                    </table>
-                    <table class="bench hardware">
-                        <caption data-zh="测试环境">Test environment</caption>
-                        <tbody>
-                            <tr><th scope="row">CPU</th><td>i5-10600KF</td></tr>
-                            <tr><th scope="row">DRAM</th><td>64GiB DDR4 3333MT/s</td></tr>
-                            <tr>
-                                <th scope="row">OS</th>
-                                <td data-zh="Windows 11 专业工作站版 25H2 26200.9974">Windows 11 Pro for Workstations 25H2 26200.9974</td>
-                            </tr>
-                            <tr><th scope="row">Node.js</th><td>v26.15.1</td></tr>
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </article>
