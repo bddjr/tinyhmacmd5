@@ -13,32 +13,33 @@
     <style>
         :root {
             color-scheme: light;
-            --page: #f6f8fc;
+            --page: #fff;
             --panel: #fff;
-            --ink: #161e31;
-            --muted: #5c6981;
-            --line: #e2e7f0;
-            --border: #ced6e4;
-            --well: #f3f6fb;
-            --accent: #2d58df;
-            --blue: #2c58e7;
+            --ink: #0c1322;
+            --muted: #48556a;
+            --line: #e2e7ef;
+            --border: #ccd3df;
+            --well: #f5f7fa;
+            --accent: #2154e5;
+            --action: #2c58e7;
             --hover: #1d45ca;
-            --shadow: 0 2px 5px #233b6910, 0 8px 24px #233b6905;
+            --shadow: 0 2px 4px #16254406, 0 12px 32px #16254406;
+            --sans: "Inter", "Segoe UI", "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
             --error: #bd2f3f;
             --mono: "SFMono-Regular", Consolas, "Liberation Mono", "Microsoft YaHei", monospace;
         }
 
         :root.dark {
             color-scheme: dark;
-            --page: #101520;
-            --panel: #191f2d;
-            --ink: #edf1fb;
-            --muted: #a9b5ce;
-            --line: #2c364c;
-            --border: #404c65;
-            --well: #121926;
-            --accent: #91afff;
-            --blue: #345fe7;
+            --page: #101318;
+            --panel: #191d24;
+            --ink: #f1f4fa;
+            --muted: #adb7c8;
+            --line: #2e3541;
+            --border: #424c5e;
+            --well: #13171e;
+            --accent: #93b3ff;
+            --action: #345fe7;
             --hover: #2b50c9;
             --shadow: none;
             --error: #ff9caa;
@@ -46,7 +47,7 @@
 
         * { box-sizing: border-box; }
         [hidden] { display: none !important; }
-        body { margin: 0; color: var(--ink); background: var(--page); font: 15px/1.5 system-ui, sans-serif; }
+        body { margin: 0; color: var(--ink); background: var(--page); font: 15px/1.5 var(--sans); }
         h1, h2, p { margin: 0; }
         button, textarea, input { font: inherit; color: inherit; }
         button, a, label { -webkit-tap-highlight-color: transparent; }
@@ -67,9 +68,9 @@
         .wrap { width: calc(100% - 64px); max-width: 1040px; margin: auto; }
         .row, button, a, h2, .switch span, .timer, .brand { display: flex; align-items: center; gap: 8px; }
         .row { justify-content: space-between; }
-        header { background: var(--panel); border-bottom: 1px solid var(--line); }
+        header { border-bottom: 1px solid var(--line); }
         header > div { min-height: 72px; }
-        .brand { font: 600 19px/1.2 var(--mono); letter-spacing: .015em; gap: 11px; }
+        .brand { font: 600 19px/1.2 var(--mono); gap: 11px; }
         nav.row { gap: 22px; }
         nav button { min-height: 36px; }
         nav svg { width: 19px; height: 19px; }
@@ -112,26 +113,29 @@
             border-width: 0 2px 2px 0;
             transform: rotate(45deg);
         }
-        .intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 40px 0; }
-        h1 {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            font-size: clamp(34px, 4.3vw, 50px);
-            line-height: 1.15;
-            letter-spacing: -.045em;
+        .intro { text-align: center; padding: 52px 0 48px; }
+        h1 { display: flex; justify-content: center; align-items: center; gap: 10px; font: 600 24px/1.25 var(--mono); color: var(--accent); }
+        h1::before, h1::after { content: ""; width: 5px; height: 18px; border: 2px solid currentColor; border-right: 0; }
+        h1::after { transform: rotate(180deg); }
+        .tagline { margin: 14px 0 18px; font-size: 64px; font-weight: 750; line-height: 1.2; text-wrap: balance; }
+        .tagline span { color: var(--accent); }
+        .tagline:lang(zh) span:not(:empty) { display: inline-block; width: .72em; }
+        .summary { font-size: 18px; line-height: 1.6; text-wrap: balance; }
+        .size-line { color: var(--accent); font-weight: 650; white-space: nowrap; }
+        .intro-actions { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+        .intro-actions a {
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--panel);
+            color: var(--ink);
+            font-weight: 600;
         }
-        h1 span { display: block; margin-top: 5px; color: var(--ink); white-space: nowrap; }
-        h1 .brand-name {
-            margin: 0 0 12px;
-            color: var(--muted);
-            font: 600 24px/1.2 var(--mono);
-            letter-spacing: .015em;
-        }
-        h1 .size-line { color: var(--accent); }
-        h1 .tagline { font-size: .66em; line-height: 1.3; letter-spacing: -.025em; }
-        .intro-copy p { color: var(--muted); margin-top: 18px; font-size: 16px; line-height: 1.65; }
-        .intro .note { display: flex; gap: 8px; margin-top: 10px; font-size: 14px; }
+        .intro-actions a:hover { color: var(--accent); border-color: currentColor; }
+        .intro-actions .primary { color: white; background: var(--action); border-color: transparent; }
+        .intro-actions .primary:hover { color: white; background: var(--hover); border-color: transparent; }
         #notice { pointer-events: none; }
         code, pre { font-family: var(--mono); }
         .section-title { margin-bottom: 16px; }
@@ -141,14 +145,14 @@
         .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
         section {
             min-width: 0;
-            border-radius: 16px;
+            border-radius: 8px;
             background: var(--panel);
             border: 1px solid var(--line);
             box-shadow: var(--shadow);
             padding: 0 26px 28px;
         }
         .heading { min-height: 60px; border-bottom: 1px solid var(--line); }
-        h2 { font-size: 19px; font-weight: 650; letter-spacing: -.025em; gap: 10px; }
+        h2 { font-size: 19px; font-weight: 650; gap: 10px; }
         h2 svg { color: var(--accent); width: 21px; height: 21px; }
         #reset { min-height: 36px; font-size: 13px; gap: 6px; }
         #reset svg, .timer svg { width: 16px; height: 16px; }
@@ -180,7 +184,7 @@
         output.error { font: 14px/1.4 system-ui, sans-serif; color: var(--error); user-select: text; }
         .copy { padding: 10px; color: var(--accent); border-radius: 7px; }
         .copy:enabled:hover { background: var(--panel); }
-        .run { width: 100%; height: 46px; margin-top: 14px; border-radius: 9px; background: var(--blue); color: white; justify-content: center; gap: 9px; font-weight: 600; }
+        .run { width: 100%; height: 46px; margin-top: 14px; border-radius: 8px; background: var(--action); color: white; justify-content: center; gap: 9px; font-weight: 600; }
         .run:enabled:hover { background: var(--hover); color: white; }
         .run:active { transform: translateY(1px); }
         #demo, #usage { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
@@ -209,7 +213,7 @@
         }
         #usage-modes button { justify-content: center; min-height: 38px; border-radius: 5px; white-space: nowrap; }
         #usage-modes button:hover { background: var(--well); }
-        #usage-modes button[aria-pressed="true"] { background: var(--blue); color: white; }
+        #usage-modes button[aria-pressed="true"] { background: var(--action); color: white; }
         #example-name { margin-left: 8px; font: 14px system-ui, sans-serif; }
         #inline-source { word-break: break-all; }
         #inline-status { padding: 18px; margin: 0; color: #ccc; }
@@ -240,7 +244,14 @@
         pre .bracket-0 { color: #ffd700; }
         pre .bracket-1 { color: #da70d6; }
         pre .bracket-2 { color: #179fff; }
-        #source-panel { container-type: inline-size; width: calc(51.5ch + 44px); max-width: 100%; font: clamp(12px, 1.25vw, 14px) var(--mono); }
+        #source-panel {
+            container-type: inline-size;
+            width: calc(51.5ch + 44px);
+            max-width: 100%;
+            font: 14px var(--mono);
+            outline: 1px solid #ffffff1a;
+            box-shadow: 0 16px 40px -16px #111b3440, 0 3px 8px #111b340a;
+        }
         #source-panel .row { padding-left: 20px; }
         #source-panel .row code { font: 14px system-ui, sans-serif; }
         #source-panel .row code::before { content: "JS"; color: #cbcb41; font: bold 13px var(--mono); margin-right: 9px; }
@@ -255,8 +266,28 @@
         dt { color: var(--accent); font: 600 15px/1.75 var(--mono); }
         dd { margin: 0; overflow-wrap: anywhere; }
         article p { margin-top: 12px; }
-        #benchmarks { margin: 30px 0 14px; }
-        #benchmarks h3 { font-size: 20px; }
+        .overview { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 72px; }
+        .features h2 { line-height: 1.3; gap: 16px; }
+        .features h2::after { content: ""; flex: 1; border-bottom: 2px dotted var(--line); }
+        .features .metric { order: 1; color: var(--accent); font: 600 22px/1.3 var(--mono); white-space: nowrap; }
+        .features p { margin-top: 10px; text-wrap: pretty; }
+        .note {
+            margin-top: 16px;
+            padding: 13px 16px;
+            border-left: 4px solid #d99a19;
+            border-radius: 6px;
+            background: #fff8e6;
+            color: #55401c;
+        }
+        .note h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #885400; }
+        .features .note p { margin-top: 5px; font-size: 14px; line-height: 1.65; color: inherit; }
+        .dark .note { background: #2b2418; border-color: #e2ad48; color: #e7d8ba; }
+        .dark .note h3 { color: #ffce74; }
+        .features strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+        .features > div + div { margin-top: 36px; }
+        #benchmarks { margin: 48px 0 0; }
+        #benchmark-note { font-size: 14px; margin: 6px 0 22px; }
+        #benchmark-note code { white-space: nowrap; color: var(--ink); }
         #benchmarks a, .hardware { font-size: 13px; }
         .bench { width: 100%; border-collapse: collapse; font-size: 14px; }
         .bench caption { text-align: left; font-weight: 600; padding-bottom: 10px; font-size: 16px; }
@@ -299,24 +330,28 @@
         #notice { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px; border-radius: 9px; background: var(--ink); color: var(--panel); font-size: 14px; text-align: center; }
         #notice:empty { display: none; }
         @media (max-width: 990px) {
+            #source-panel { font-size: 12px; }
             .wrap { width: calc(100% - 40px); }
             .workspace { gap: 16px; }
             section { padding: 0 18px 22px; }
             output { font-size: 14px; }
-            .intro { gap: 24px; }
+            .overview { gap: 26px; }
             .guide { gap: 22px; }
         }
         @media (max-width: 840px) {
+            .overview { grid-template-columns: minmax(0, 1fr); }
+            .tagline { font-size: 44px; }
+            .features p { margin-top: 7px; }
+            #benchmarks { margin-top: 28px; flex-direction: row; align-items: center; }
             .wrap { max-width: 600px; }
             .workspace { grid-template-columns: 1fr; }
-            .intro { grid-template-columns: minmax(0, 1fr); padding: 30px 0; }
-            .intro-copy p { font-size: 15px; }
+            .intro { padding: 40px 0; }
             #source-panel { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
             .section-title { flex-wrap: wrap; gap: 6px; }
             #demo, #usage { margin-top: 32px; padding-top: 26px; }
             .section-title h2, article h2 { font-size: 21px; }
-            nav a span { display: none; }
+            header nav a span { display: none; }
             .field { margin-top: 16px; }
             .heading { min-height: 58px; }
             .editor, .drop { height: 104px; }
@@ -324,6 +359,14 @@
             .run { margin-top: 10px; }
         }
         @media (max-width: 500px) {
+            .intro-actions { margin-top: 20px; gap: 8px; }
+            .intro-actions a { flex: 1 0 auto; padding: 0 6px; font-size: 13px; gap: 5px; }
+            .intro-actions svg { width: 16px; height: 16px; }
+            .tagline { font-size: 38px; margin: 12px 0; }
+            .tagline:lang(en) { font-size: 32px; }
+            .features .metric { font-size: 18px; }
+            .summary { font-size: 16px; }
+            .features > div + div { margin-top: 24px; }
             .wrap { width: calc(100% - 28px); }
             header > div { min-height: 62px; }
             .brand { font-size: 16px; gap: 6px; }
@@ -333,11 +376,10 @@
             .themes { margin-left: -10px; }
             .bench .bar { padding: 0 8px; }
             .bench td, .bench th { font-size: 13px; }
-            h1 span { display: block; margin-top: 3px; }
             .section-title { align-items: flex-start; flex-direction: column; }
             pre { padding: 16px; font-size: 13px; }
-            #source-panel { width: 100%; font-size: clamp(11px, 3vw, 15px); }
-            #source-panel pre { padding: 14px; }
+            #source-panel { width: 100%; font-size: 12px; }
+            #source-panel pre { padding: 14px 11px; }
             #source-panel p { min-height: calc(18lh + 28px); }
             #usage-modes button { font-size: 13px; }
             #source-panel .row { padding-inline: 12px 6px; }
@@ -348,10 +390,18 @@
             output { font-size: clamp(12px, 3.45vw, 16px); }
             .switch span { padding-inline: 9px; }
         }
+        @media (max-width: 410px) {
+            .intro-actions svg { display: none; }
+            .intro-actions a { padding-inline: 3px; }
+        }
         @media (max-width: 375px) {
+            .features h2 { gap: 8px; }
+            .features .metric { font-size: 16px; }
+            .tagline { font-size: 32px; }
+            #source-panel { font-size: 11px; }
             #source-panel .row code::before { display: none; }
             #source-size { font-size: 12px; }
-            h1 { font-size: 8vw; }
+            .tagline:lang(en) { font-size: 26px; }
             nav.row { gap: 10px; }
             .brand img { display: none; }
             .switch svg { display: none; }
@@ -372,7 +422,7 @@
             </div>
             <nav class="row">
                 <a href="https://github.com/bddjr/tinyhmacmd5/tree/es2026" target="_blank" rel="noopener" aria-label="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3c-4 .9-4-2-6-2.5m12 5.5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.35 6.1-1.5 6.1-6.5a5 5 0 0 0-1.4-3.5A4.7 4.7 0 0 0 18.7 2S17.6 1.6 15 3.3a13 13 0 0 0-6 0C6.4 1.6 5.3 2 5.3 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.8 9c0 5 3.1 6.15 6.1 6.5a3.5 3.5 0 0 0-.9 2.6V20"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="github-mark" d="M9 22v-3c-4 .9-4-2-6-2.5m12 5.5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.35 6.1-1.5 6.1-6.5a5 5 0 0 0-1.4-3.5A4.7 4.7 0 0 0 18.7 2S17.6 1.6 15 3.3a13 13 0 0 0-6 0C6.4 1.6 5.3 2 5.3 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.8 9c0 5 3.1 6.15 6.1 6.5a3.5 3.5 0 0 0-.9 2.6V20"/></svg>
                     <span>GitHub</span>
                 </a>
                 <a href="https://www.npmjs.com/package/tinyhmacmd5" target="_blank" rel="noopener" aria-label="npm">
@@ -408,47 +458,63 @@
     </header>
     <main class="wrap">
         <div class="intro">
-            <div class="intro-copy">
-                <h1>
-                    <span class="brand-name">tinyhmacmd5</span>
-                    <span class="size-line" data-zh="仅 861 字节">in 861 bytes</span>
-                    <span class="tagline" data-zh="实现 MD5 和 HMAC-MD5">implements MD5 and HMAC-MD5</span>
-                </h1>
-                <p data-zh="小巧、快速、可靠的 MD5 与 HMAC-MD5 的 JavaScript 实现。">A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.</p>
-                <p class="note">
-                    <span aria-hidden="true">⚠️</span>
-                    <span data-zh="MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。">MD5 is unsafe for security-sensitive applications. Do not use it for password storage, digital signatures or certificate verification.</span>
-                </p>
-            </div>
-            <div class="snippet" id="source-panel">
-                <div class="row">
-                    <code>browser.min.js</code>
-                    <span id="source-size"><span id="source-grid">51 × 18</span><span id="source-total" hidden> · <span id="source-count"></span> <span data-zh="字">chars</span></span></span>
-                    <button id="copy-source" disabled>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
-                        <span data-zh="复制代码">Copy code</span>
-                    </button>
-                </div>
-                <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
-                <p id="source-error" hidden data-zh="无法加载代码预览。">Code preview unavailable.</p>
-                <pre hidden><code id="source-code"></code></pre>
-            </div>
+            <h1>tinyhmacmd5</h1>
+            <p class="tagline" id="project-title"><bdi data-zh="小巧">Tiny</bdi><span data-zh="、">. </span><bdi data-zh="快速">Fast</bdi><span data-zh="、">. </span><bdi data-zh="可靠">Reliable</bdi><span data-zh="">.</span></p>
+            <p class="summary"><span data-zh="用纯 JavaScript 实现 MD5 和 HMAC-MD5，">A pure JavaScript implementation of MD5 and HMAC-MD5 </span><span class="size-line" data-zh="仅 861 字节">in 861 bytes</span></p>
+            <nav class="intro-actions" aria-labelledby="project-title">
+                <a class="primary" href="#demo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 0 3.458l-11.997 7A2 2 0 0 1 5 19z"/></svg>
+                    <span data-zh="在线试用">Live demo</span>
+                </a>
+                <a href="#usage">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                    <span data-zh="快速上手">Quick start</span>
+                </a>
+                <a href="https://github.com/bddjr/tinyhmacmd5/tree/es2026" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>
+                    <span data-zh="GitHub 仓库">GitHub repo</span>
+                </a>
+            </nav>
         </div>
-        <article id="project">
-            <h2 data-zh="项目介绍">About the project</h2>
-            <div class="guide">
-                <div>
-                    <p data-zh="tinyhmacmd5 用纯 JavaScript 实现两种算法，适合在浏览器中核对已有的 MD5 校验值，或对接要求 HMAC-MD5 的旧接口。ES2026 版本使用 Uint8Array.prototype.toHex()，压缩后的浏览器脚本只有 861 字节。">tinyhmacmd5 implements both algorithms in plain JavaScript. Use it to check an existing MD5 checksum or work with a legacy API that requires HMAC-MD5. The ES2026 build uses Uint8Array.prototype.toHex() and is 861 bytes minified.</p>
+        <article id="project" aria-labelledby="project-title">
+            <div class="overview">
+                <div class="features">
+                    <div>
+                        <h2><span data-zh="小巧">Tiny</span><span class="metric" id="build-size"></span></h2>
+                        <p data-zh="ES2026 版使用 Uint8Array.prototype.toHex()，压缩后的浏览器脚本只有 861 字节，包含完整的 MD5 和 HMAC-MD5 实现。无需依赖，可直接嵌入网页。">The ES2026 build uses Uint8Array.prototype.toHex() and is 861 bytes minified. It contains the complete MD5 and HMAC-MD5 implementation, ready to embed without dependencies.</p>
+                    </div>
+                    <div>
+                        <h2><span data-zh="快速">Fast</span><span class="metric" id="hash-time"></span></h2>
+                        <p><span data-zh="在 main 分支的 100 MiB 文本 MD5 测试中，耗时比其他四款参测的纯 JavaScript 库少 ">On the main branch, hashing 100 MiB of text took </span><strong>36.7%–92.1%</strong><span data-zh="。每个数据块都复用预先算好的 64 步字索引和移位量。"> less time than the four other pure JavaScript libraries tested. Each block reuses the precomputed indices and rotations for all 64 steps.</span></p>
+                    </div>
+                    <div>
+                        <h2><span data-zh="可靠">Reliable</span><span class="metric" data-zh="实测 513 MiB 输入">513 MiB input tested</span></h2>
+                        <p><span data-zh="输入长度从 0 字节起，理论上限为 ">Input lengths start at 0 bytes, with a theoretical maximum of </span><strong>2⁵³ − 137</strong><span data-zh=" 字节。在超过 512 MiB 的测试中，MD5 和 HMAC-MD5 的结果均与 "> bytes. In a test beyond 512 MiB, both MD5 and HMAC-MD5 matched </span><code>node:crypto</code><span data-zh=" 一致。">.</span></p>
+                        <aside class="note" aria-labelledby="warning-title">
+                            <h3 id="warning-title"><span aria-hidden="true">⚠️</span><span data-zh="警告">Warning</span></h3>
+                            <p data-zh="MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。">MD5 is unsafe for security-sensitive applications. Do not use it for password storage, digital signatures or certificate verification.</p>
+                        </aside>
+                    </div>
                 </div>
-                <div>
-                    <p data-zh="为了兼顾体积与速度，库在初始化时预计算 64 步的字索引和移位量。处理每个 64 字节的数据块时，只需查表，无须重复计算。">To balance size and speed, the library precomputes word indices and rotations for all 64 steps at startup. Each 64-byte block reuses the same table.</p>
-                    <p data-zh="下表是 main 分支的测试结果，耗时越短越好。运行 pnpm benchmark 即可在本地测试当前 ES2026 版本。">The results below are from the main branch. Lower times are better. Run pnpm benchmark to measure this ES2026 build locally.</p>
+                <div class="snippet" id="source-panel">
+                    <div class="row">
+                        <code>browser.min.js</code>
+                        <span id="source-size"><span id="source-grid">51 × 18</span><span id="source-total" hidden> · <span id="source-count"></span> <span data-zh="字">chars</span></span></span>
+                        <button id="copy-source" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
+                            <span data-zh="复制代码">Copy code</span>
+                        </button>
+                    </div>
+                    <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
+                    <p id="source-error" hidden data-zh="无法加载代码预览。">Code preview unavailable.</p>
+                    <pre hidden><code id="source-code"></code></pre>
                 </div>
             </div>
             <div class="row section-title" id="benchmarks">
-                <h3 data-zh="基准测试">Benchmarks</h3>
+                <h2 data-zh="基准测试">Benchmarks</h2>
                 <a id="benchmark-source" href="https://github.com/bddjr/tinyhmacmd5#benchmark" data-zh="查看原始数据 ↗">View source data ↗</a>
             </div>
+            <p id="benchmark-note"><span data-zh="下表为 main 分支的测试结果，耗时越短越好。运行 ">Results are from the main branch. Lower times are better. Run </span><code>pnpm benchmark</code><span data-zh=" 即可测试本地 ES2026 版本。"> to measure the ES2026 build locally.</span></p>
             <div class="guide">
                 <table class="bench">
                     <caption data-zh="100 MiB 文本 · MD5">100 MiB text · MD5</caption>
@@ -459,7 +525,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="highlight"><th scope="row">tinyhmacmd5</th><td class="bar"></td><td>303.09</td></tr>
+                        <tr class="highlight"><th scope="row">tinyhmacmd5</th><td class="bar"></td><td id="benchmark-time">303.09</td></tr>
                         <tr><th scope="row">spark-md5</th><td class="bar"></td><td>522.01</td></tr>
                         <tr><th scope="row">js-md5</th><td class="bar"></td><td>478.65</td></tr>
                         <tr><th scope="row">crypto-js</th><td class="bar"></td><td>1730.93</td></tr>
@@ -815,6 +881,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             try {
                 const source = $('browser-script').textContent
                 if (!source || source.trimStart().startsWith('<')) throw new Error('Invalid script')
+                $('build-size').textContent = new Blob([source]).size + ' B'
                 highlight(code, source)
                 $('source-count').textContent = source.length
                 $('source-total').hidden = code.parentElement.hidden = false
@@ -1006,6 +1073,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         })
 
         const bars = Array.from(document.querySelectorAll('.bar'))
+        $('hash-time').textContent = $('benchmark-time').textContent + ' ms'
         const times = bars.map(bar => Number(bar.nextElementSibling.textContent))
         const longest = Math.max(...times)
         for (const [index, bar] of bars.entries()) {

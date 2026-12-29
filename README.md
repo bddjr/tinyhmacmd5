@@ -1,32 +1,157 @@
-English | [中文](README-zh.md)
+English | [简体中文](README-zh.md)
 
-# Tiny HMAC MD5
+# tinyhmacmd5 (ES2026)
 
 A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
-[`browser.min.js`](browser.min.js) is only **861 Bytes**.
+[Live demo](https://bddjr.github.io/tinyhmacmd5/#demo) · [Quick start](#quick-start) · [API](#api) · [Benchmarks](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
 
-- **Input type**: `string` (UTF‑8), `Uint8Array`, `Uint8ClampedArray`, `Int8Array` or `number[]`
-- **Output type**: hex `string` or bytes `Uint8Array`
-- **Supports inputs ≥ 512 MiB**: The input length theoretically supports 0 to 2⁵³-137
-- **TypeScript‑ready**: [`main.d.ts`](main.d.ts)
-- **0 dependencies**
+- **Tiny**: [`browser.min.js`](browser.min.js) is only **861 Bytes**. No runtime dependencies. Embed it directly in your script.
+- **Fast**: In the `main` build’s [benchmark](#benchmark), hashing 100 MiB of text took **303.09 ms**, 36.7%–92.1% less time than the four other pure JavaScript libraries tested.
+- **Reliable**: Tested with inputs ranging from empty strings to **513 MiB** byte arrays. Both MD5 and HMAC-MD5 results matched `node:crypto`.
 
-**Live demo**: https://bddjr.github.io/tinyhmacmd5/
+> [!WARNING]
+> MD5 is cryptographically broken. Do not use it for password storage, digital signatures or certificate verification.
 
-This build uses `Uint8Array.prototype.toHex()`. For older runtimes, see the [`main`](https://github.com/bddjr/tinyhmacmd5/tree/main) branch.
+## Quick start
 
-> [!WARNING]  
-> MD5 is cryptographically broken and unsafe for security-sensitive applications.  
-> Do not rely on it for password hashing, digital signatures, or certificate verification.
+### ES module
 
----
+```sh
+npm i tinyhmacmd5@es2026
+```
+
+```js
+import md5 from "tinyhmacmd5";
+
+md5("abc");         // "900150983cd24fb0d6963f7d28e17f72"
+md5("abc", "key");  // "d2fe98063f876b03193afb49b4979591"
+```
+
+<details>
+<summary>pnpm · Yarn · Bun</summary>
+
+| Package manager | Install command |
+| --- | --- |
+| pnpm | `pnpm add tinyhmacmd5@es2026` |
+| Yarn | `yarn add tinyhmacmd5@es2026` |
+| Bun | `bun add tinyhmacmd5@es2026` |
+
+</details>
+
+### Browser
+
+Load the script from UNPKG to use `md5` as a global function.
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5@es2026"></script>
+<script>
+  console.log(md5("abc")); // 900150983cd24fb0d6963f7d28e17f72
+</script>
+```
+
+Alternatively, replace the first line with the [jsDelivr](https://www.jsdelivr.com/package/npm/tinyhmacmd5) tag below or choose a version on [cdnjs](https://cdnjs.com/libraries/tinyhmacmd5).
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5@es2026"></script>
+```
+
+### Inline
+
+Paste the contents of [`browser.min.js`](browser.min.js) at the start of your script. It declares `md5` with `var`, so no import is needed. You can put this optional source comment above it:
+
+```js
+// https://npmjs.com/tinyhmacmd5
+```
+
+## API
+
+### `md5(data, key?, raw?)`
+
+[TypeScript declarations](main.d.ts) are included. Both `data` and `key` accept a `string` (encoded as UTF-8), `Uint8Array`, `Uint8ClampedArray`, `Int8Array` or `number[]`.
+
+| Parameter | Behavior |
+| --- | --- |
+| `data` | The message to hash. Each element of a `number[]` is converted to a byte. |
+| `key` | Omit the key or pass `null` or `undefined` for MD5. Any valid key, including an empty string, selects HMAC-MD5. |
+| `raw` | Returns a 32-character lowercase hex string by default. Pass `true` for a 16-byte `Uint8Array`. |
+
+```js
+md5("abc", null, true);   // MD5 → Uint8Array(16)
+md5("abc", "key", true);  // HMAC-MD5 → Uint8Array(16)
+md5("abc", "");           // HMAC-MD5 → "dd2701993d29fdd0b032c233cec63403"
+```
+
+### Byte arrays and ArrayBuffer
+
+**Do not pass an `ArrayBuffer` directly**: it produces an incorrect digest. Create a byte view with `new Uint8Array(buffer)` first.
+
+```js
+const buffer = Uint8Array.of(1, 2, 3).buffer;
+const data = new Uint8Array(buffer);
+const key = Uint8Array.of(4, 5, 6);
+
+md5(data);       // "5289df737df57326fcdd22597afb1fac"
+md5(data, key);  // "f881235eccf71ab49b937753a72ac673"
+md5(data, key, true); // Uint8Array(16)
+```
+
+<details>
+<summary>More examples: UTF-8, Uint8ClampedArray, Int8Array and number[]</summary>
+
+```js
+md5("Hello world!👋");                // "3ac851eecf9e37be7565bf073a73c9dc"
+md5("Hello world!👋", "HMAC key 🔑"); // "c87fdc912df24da05a6e3fed927e9d89"
+md5(Uint8ClampedArray.of(1, 2, 3));    // "5289df737df57326fcdd22597afb1fac"
+md5(Int8Array.of(1, -2, 3, -4));       // "915273adf4c4b9b384bc5550b54d6319"
+md5([0, 1, 127, 255, -9]);             // "47e3385934cd3e9abefb2f87c3bd4288"
+```
+
+</details>
+
+### Input length
+
+The theoretical range is 0 to 2⁵³ − 137 bytes. Available memory and runtime array limits determine the practical maximum. The [large-input test](scripts/test-513MiB.mjs) uses 513 MiB of random data to check both algorithms beyond the 512 MiB boundary.
 
 ## Benchmark
 
 These results are from the [`main` build](https://github.com/bddjr/tinyhmacmd5/tree/main#benchmark). Run `pnpm benchmark` to measure this ES2026 build locally.
 
-```
+Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
+
+### 100 MiB text · MD5
+
+| Implementation | Time (ms) |
+| --- | ---: |
+| **tinyhmacmd5** | **303.09** |
+| js-md5 | 478.65 |
+| spark-md5 | 522.01 |
+| crypto-js | 1730.93 |
+| blueimp-md5 | 3830.48 |
+| node:crypto | 130.03 |
+
+### 513 MiB byte array
+
+| Implementation | MD5 (ms) | HMAC-MD5 (ms) |
+| --- | ---: | ---: |
+| **tinyhmacmd5** | **1434** | **1432** |
+| node:crypto | 550.555 | 548.082 |
+
+To balance size and speed, tinyhmacmd5 precomputes the word indices and rotation counts for all 64 MD5 steps at startup. Each 64-byte block reuses the same table.
+
+### Test environment
+
+| Component | Configuration |
+| --- | --- |
+| CPU | i5-10600KF |
+| Memory | 64 GiB DDR4 3333 MT/s |
+| OS | Windows 11 Pro for Workstations 25H2 26200.9974 |
+| Node.js | v26.15.1 |
+
+<details>
+<summary>View the original pnpm benchmark output</summary>
+
+```text
 > pnpm benchmark
 $ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
 Data length: 104857600 chars (100MiB)
@@ -47,139 +172,14 @@ tinyhmacmd5 MD5 timer: 1.434s
 node:crypto MD5 timer: 550.555ms
 ```
 
-CPU: i5-10600KF  
-DRAM: 64GiB DDR4 3333MT/s  
-OS: Windows 11 Pro for Workstations 25H2 26200.9974  
-Node.js: v26.15.1
+</details>
 
-`tinyhmacmd5` does not simply aim for the smallest possible size.  
-Its goal is to balance code size and runtime performance, so some performance-oriented implementations are intentionally retained.  
-As a result, the final size is not the smallest theoretically achievable.
+## Runtime support
 
----
+This build uses [`Uint8Array.prototype.toHex()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex) for hex output. String inputs require `TextEncoder`. For older runtimes, use the [`main` branch](https://github.com/bddjr/tinyhmacmd5/tree/main). In Node.js, prefer the built-in `node:crypto` module.
 
-## Setup
-
-### npm
-
-```
-npm i tinyhmacmd5@es2026
-```
-
-```js
-import md5 from "tinyhmacmd5";
-```
-
-### Other Package Managers
-
-You can also use other package managers (e.g. `pnpm` or `yarn`) in place of `npm`.
-
-### UNPKG
-
-```html
-<script src="https://unpkg.com/tinyhmacmd5@es2026"></script>
-```
-
-### jsDelivr
-
-See https://www.jsdelivr.com/package/npm/tinyhmacmd5
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5@es2026"></script>
-```
-
-### cdnjs
-
-See https://cdnjs.com/libraries/tinyhmacmd5  
-
-### Inline
-
-You can embed [`browser.min.js`](browser.min.js) directly into your script.  
-It will define the `md5` function using `var`.  
-If you are concerned that others might not recognize what this is, you can add the following comment:
-
-```js
-// https://npmjs.com/tinyhmacmd5
-```
-
----
-
-## Example
-
-HMAC-MD5:
-
-```js
-// string (UTF-8) to hex
-// returns "c87fdc912df24da05a6e3fed927e9d89"
-md5("Hello world!👋", "HMAC key 🔑")
-
-// string (UTF-8) to bytes
-// returns Uint8Array(16)
-md5("Hello world!👋", "HMAC key 🔑", true)
-
-// bytes to hex
-// returns "f881235eccf71ab49b937753a72ac673"
-md5(Uint8Array.of(1, 2, 3), Uint8Array.of(4, 5, 6))
-
-// bytes to bytes
-// returns Uint8Array(16)
-md5(Uint8Array.of(1, 2, 3), Uint8Array.of(4, 5, 6), true)
-```
-
-MD5: (when `key` is `null` or `undefined`)
-
-```js
-// string (UTF-8) to hex
-// returns "3ac851eecf9e37be7565bf073a73c9dc"
-md5("Hello world!👋")
-
-// string (UTF-8) to bytes
-// returns Uint8Array(16)
-md5("Hello world!👋", null, true)
-
-// bytes to hex
-// returns "5289df737df57326fcdd22597afb1fac"
-md5(Uint8Array.of(1, 2, 3))
-
-// bytes to bytes
-// returns Uint8Array(16)
-md5(Uint8Array.of(1, 2, 3), null, true)
-```
-
-`ArrayBuffer` must be wrapped in a `Uint8Array` before use as input; otherwise, it will return an incorrect MD5 hash `"0123456789abcdeffedcba9876543210"`.
-
-```js
-let data = new ArrayBuffer(8)
-
-// MD5: bytes to hex
-md5(new Uint8Array(data))
-```
-
-You can also input `Uint8ClampedArray` or `Int8Array`.
-
-```js
-// MD5: bytes to hex
-// returns "5289df737df57326fcdd22597afb1fac"
-md5(Uint8ClampedArray.of(1, 2, 3))
-
-// MD5: bytes to hex
-// returns "915273adf4c4b9b384bc5550b54d6319"
-md5(Int8Array.of(1, -2, 3, -4))
-```
-
-You can also input a `number[]`, and each item will be converted to a byte.
-
-```js
-// MD5: bytes to hex
-// returns "47e3385934cd3e9abefb2f87c3bd4288"
-md5([0, 1, 127, 255, -9])
-```
-
----
-
-## Runtime Environment
-
-Environments that support [`Uint8Array.prototype.toHex()`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex) :
+<details>
+<summary>Browser version reference</summary>
 
 - Desktop
   - Chrome ≥ 140 (2025-09-02)
@@ -196,9 +196,19 @@ Environments that support [`Uint8Array.prototype.toHex()`](https://developer.moz
   - WebView Android ≥ 140 (2025-09-02)
   - WebView on iOS ≥ 18.2 (2024-12-11)
 
-Not recommended for use in environments that support `node:crypto`, as `node:crypto` already provides HMAC-MD5.
+</details>
 
----
+## Development
+
+```sh
+git clone --branch es2026 https://github.com/bddjr/tinyhmacmd5
+cd tinyhmacmd5
+pnpm i
+pnpm test
+pnpm benchmark
+```
+
+`pnpm test` rebuilds the library and runs the correctness tests. Run `pnpm build:unchanged` to check that rebuilding reproduces the committed files.
 
 ## License
 
@@ -206,17 +216,4 @@ This project is released into the public domain under the [Unlicense](https://un
 
 ---
 
-## Clone
-
-```
-git clone https://github.com/bddjr/tinyhmacmd5
-cd tinyhmacmd5
-pnpm i
-pnpm test
-```
-
----
-
-## 
-
-INVINCIBLE EXPERIMENT!
+**INVINCIBLE EXPERIMENT!**
