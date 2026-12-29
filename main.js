@@ -102,8 +102,10 @@ let inputToWords = ((
     // `typeof input > 's'` also matches symbols and undefined. Adding `input &&`
     // still sends symbols to TextEncoder (which throws) and skips the empty string.
     // Property checks like `input.big` can match arrays with custom properties.
-    typeof input == 'string'
-      ? input = new TextEncoder().encode(input)
+    // Only 'string' has a third letter after 'o': string (r), boolean (o), function (n),
+    // number/symbol (m), object (j), bigint (g), undefined (d). Index the tag, never input.
+    (typeof input)[2] > 'o'
+      ? input = new TextEncoder().encode(/** @type {string} */(input))
       : input
   ).length,
   outputBytes = new $Uint8Array(byteLen + 72 - (byteLen + 8 & 63)),
