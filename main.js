@@ -139,10 +139,11 @@ let md5 = (
     // Reuse data for the key length and pad index, and temp for the outer pad.
     [key, data] = inputToWords(/** @type {Input} */(key), 0)
     temp = new $Int32Array(32)
-    key = data > 64 ? wordsMD5(key, data) : key
+    // Zero-pad the four-word digest of a long key before reading all 16 words.
+    temp.set(data > 64 ? wordsMD5(key, data) : key)
     for (data = 16; data;) {
       // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
-      temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ key[data])
+      temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ temp[data])
     }
     temp.set(wordsMD5(bdata, dataByteLen), 16)
     dataByteLen = 80
