@@ -4,8 +4,11 @@ let $Int32Array = Int32Array
 
 let $Uint8Array = Uint8Array
 
+// Multiples of this word supply both the MD5 initial state and the HMAC masks.
+let unit = 0x02020202
+
 // K[0..63]: negated MD5 constants. ~i is -(i + 1), and sine is odd.
-// K[64..127]: word index in the high 4 bits, rotation count in the low 5.
+// K[64..127]: signed word offset from the block center in the high 4 bits, rotation count in the low 5.
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
 let K = new $Int32Array(128).map((round, i) => (
   (round = i >> 4) < 4
@@ -14,9 +17,10 @@ let K = new $Int32Array(128).map((round, i) => (
     // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
     // to subtract in each round: 0001, 2333, 3110, 1222.
     : 7 - (7331865331 / round >> 8 * i & 3) + i % 4 * 5.4
-    // ~round is -(round + 1); the sign of the divisor does not affect JS remainder.
-    // For round = 4, 5, 6, 7 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
-    | (311 % ~round * i + 8 % round * round % 7) << 28
+    // ~round gives divisors -5..-8, so 311 % ~round gives multipliers 1, 5, 3, 7.
+    // Before shifting, the sum is positive and truncates toward zero. The floors of
+    // -(932 / round % 9) are -8, -7, -3, -8: the MD5 offsets 0, 1, 5, 0 minus 8.
+    | (311 % ~round * i - 932 / round % 9) << 28
 ))
 
 // K[10] is 0x0000a44f: byte 40 is 0x4f on little-endian systems and 0 on big-endian ones.
@@ -38,10 +42,13 @@ let wordsMD5 = ((
   x,
   l,
   // var:
-  i = 0,
-  j = 1732584193,
-  step = 271733878,
-  output = $Int32Array.of(j, ~step, ~j, step),
+  // The signed high nibble of step selects -8..7 from the middle of each block.
+  i = 8,
+  // 121 * unit / 15 is 0x10325476 + 8/15. XOR, NOT and Int32Array.of truncate it.
+  step = 121 * unit / 15,
+  // 0x88888888 ^ 0x10325476 gives 0x98badcfe; the first two words are complements.
+  j = 68 * unit ^ step,
+  output = $Int32Array.of(~j, ~step, j, step),
   xLen = x.length,
 ) => {
   // append padding
@@ -68,7 +75,7 @@ let wordsMD5 = ((
           : j > 16
             ? d & (b ^ c)  // Round 2: G
             : ~b & (c ^ d) // Round 1: F
-      )) - x[i + (step >>> 28)]
+      )) - x[i + (step >> 28)]
     }
     output[0] += a
     output[1] += b
@@ -144,8 +151,8 @@ let md5 = (
       // Zero-pad the four-word digest of a long key before reading all 16 words.
       temp.set(data > 64 ? wordsMD5(key, data) : key)
       for (data = 16; data;) {
-        // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
-        temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ temp[data])
+        // 46 * unit gives opad; 53 * unit gives ipad ^ opad (0x36 ^ 0x5c = 0x6a per byte).
+        bdata[--data] = 53 * unit ^ (temp[data] ^= 46 * unit)
       }
       temp.set(wordsMD5(bdata, dataByteLen), 16)
       dataByteLen = 80
