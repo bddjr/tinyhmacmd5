@@ -89,7 +89,10 @@ let inputToWords = ((
   padLen,
   // var:
   byteLen = padLen + (
-    // Don't replace the type check below with something like `input.big`; it's unreliable.
+    // Encode only primitive strings, including "". JS callers can pass values outside Input.
+    // `typeof input > 's'` also matches symbols and undefined. Adding `input &&`
+    // still sends symbols to TextEncoder (which throws) and skips the empty string.
+    // Property checks like `input.big` can match arrays with custom properties.
     typeof input == 'string'
       ? input = new TextEncoder().encode(input)
       : input
@@ -127,8 +130,9 @@ let md5 = (
  */
 (data, key, raw) => {
   // Do not use parameter defaults to declare variables in public functions.
-  /** @type {boolean | Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>} */
-  var temp = key != null
+  // A function-scoped var starts as undefined, so key != temp is equivalent to key != null here.
+  /** @type {undefined | boolean | Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>} */
+  var temp = key != temp
     , [bdata, dataByteLen] = inputToWords(/** @type {Input} */(data), /** @type {*} */(temp) * 64)
 
   if (temp) {
