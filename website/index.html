@@ -44,7 +44,6 @@
 
         * { box-sizing: border-box; }
         [hidden] { display: none !important; }
-        .dark .moon, :root:not(.dark) .sun { display: none; }
         body { margin: 0; color: var(--ink); background: var(--page); font: 15px/1.5 system-ui, sans-serif; }
         h1, h2, p { margin: 0; }
         button, textarea, input { font: inherit; color: inherit; }
@@ -73,12 +72,15 @@
         nav.row { gap: 22px; }
         nav button { min-height: 36px; }
         nav svg { width: 19px; height: 19px; }
-        .languages { position: relative; border-left: 1px solid var(--line); padding-left: 12px; }
+        .picker { position: relative; }
+        .languages { border-left: 1px solid var(--line); padding-left: 12px; }
         #language, #theme { width: 36px; justify-content: center; border-radius: 6px; }
         #language svg { width: 22px; height: 22px; }
-        #theme { margin-left: -14px; }
-        #language[aria-expanded="true"], #language:hover, #theme:hover { background: var(--well); color: var(--accent); }
-        #language-options {
+        .themes { margin-left: -14px; }
+        #theme:not([value="light"]) .sun, #theme:not([value="dark"]) .moon,
+        #theme:not([value="auto"]) .system { display: none; }
+        .picker > button[aria-expanded="true"], .picker > button:hover { background: var(--well); color: var(--accent); }
+        .picker [role="menu"] {
             position: absolute;
             z-index: 2;
             right: 0;
@@ -90,7 +92,7 @@
             box-shadow: 0 6px 20px #142b551c;
             background: var(--panel);
         }
-        #language-options button {
+        .picker [role="menuitemradio"] {
             width: 100%;
             min-height: 40px;
             padding: 0 12px;
@@ -98,9 +100,9 @@
             color: var(--ink);
             border-radius: 5px;
         }
-        #language-options button:hover, #language-options button:focus-visible { background: var(--well); }
-        #language-options [aria-checked="true"] { color: var(--accent); }
-        #language-options [aria-checked="true"]::after {
+        .picker [role="menuitemradio"]:is(:hover, :focus-visible) { background: var(--well); }
+        .picker [aria-checked="true"] { color: var(--accent); }
+        .picker [aria-checked="true"]::after {
             content: "";
             width: 6px;
             height: 11px;
@@ -250,7 +252,7 @@
             .brand svg { width: 28px; height: 28px; }
             nav.row { gap: 14px; }
             .languages { padding-left: 0; border: 0; }
-            #theme { margin-left: -10px; }
+            .themes { margin-left: -10px; }
             .bench .bar { padding: 0 8px; }
             .bench td, .bench th { font-size: 13px; }
             h1 span { display: block; margin-top: 3px; }
@@ -295,7 +297,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
                     <span>npm</span>
                 </a>
-                <div class="languages">
+                <div class="picker languages">
                     <button id="language" aria-label="Language" aria-expanded="false" aria-controls="language-options" aria-haspopup="menu">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1m14 20-5-10-5 10m2-4h6"/>
@@ -307,10 +309,18 @@
                         <button role="menuitemradio" tabindex="-1" value="zh-CN" lang="zh-CN">中文</button>
                     </div>
                 </div>
-                <button id="theme" aria-label="Dark mode">
-                    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></svg>
-                    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-                </button>
+                <div class="picker themes">
+                    <button id="theme" value="auto" aria-label="Theme" aria-expanded="false" aria-controls="theme-options" aria-haspopup="menu">
+                        <svg class="system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>
+                        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></svg>
+                    </button>
+                    <div id="theme-options" role="menu" aria-labelledby="theme" hidden>
+                        <button role="menuitemradio" tabindex="-1" value="auto" data-zh="跟随系统">Follow system</button>
+                        <button role="menuitemradio" tabindex="-1" value="light" data-zh="浅色模式">Light mode</button>
+                        <button role="menuitemradio" tabindex="-1" value="dark" data-zh="深色模式">Dark mode</button>
+                    </div>
+                </div>
             </nav>
         </div>
     </header>
@@ -496,14 +506,11 @@ md5(Uint8Array.of(1, 2, 3), <i>null</i>, <i>true</i>);
                 localStorage.setItem('tinyhmacmd5.' + name, value)
             } catch {} // Storage may be unavailable for local files.
         }
-        const language = $('language')
-        const menu = $('language-options')
-        const options = Array.from(menu.children)
-        let selectedLanguage = preference('language') || 'auto'
+        const language = setupMenu('language', translate)
+        const theme = setupMenu('theme', showTheme)
+        const systemDark = matchMedia('(prefers-color-scheme: dark)')
         let zh
         const tr = (en, cn) => zh ? cn : en
-        const theme = preference('theme')
-        root.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
 
         function createInput(id, en, cn, example) {
             const group = document.createElement('div')
@@ -750,7 +757,7 @@ md5(Uint8Array.of(1, 2, 3), <i>null</i>, <i>true</i>);
         const keyed = createResult('hmac', 'HMAC-MD5')
 
         function translate() {
-            zh = selectedLanguage === 'auto' ? /^zh\b/i.test(navigator.language) : selectedLanguage === 'zh-CN'
+            zh = language.value === 'auto' ? /^zh\b/i.test(navigator.language) : language.value === 'zh-CN'
             root.lang = tr('en', 'zh-CN')
             document.querySelectorAll('[data-zh]').forEach(el => {
                 if (!el.dataset.en) el.dataset.en = el.textContent
@@ -763,47 +770,58 @@ md5(Uint8Array.of(1, 2, 3), <i>null</i>, <i>true</i>);
             $('benchmark-source').href = 'https://github.com/bddjr/tinyhmacmd5' + tr('', '/blob/main/README-zh.md') + '#benchmark'
             language.title = tr('Language', '语言')
             language.setAttribute('aria-label', language.title)
-            for (const item of options) item.setAttribute('aria-checked', item.value === selectedLanguage)
             $('notice').textContent = ''
-            $('theme').title = tr('Dark mode', '深色模式')
-            $('theme').setAttribute('aria-label', $('theme').title)
+            theme.title = tr('Theme', '主题')
+            theme.setAttribute('aria-label', theme.title)
             for (const item of [message, key, plain, keyed]) item.update()
         }
-        function toggleMenu(open) {
-            menu.hidden = !open
-            language.setAttribute('aria-expanded', open)
-            if (open) (options.find(item => item.value === selectedLanguage) || options[0]).focus()
-        }
-        language.onclick = () => toggleMenu(menu.hidden)
-        for (const item of options) {
-            item.onclick = () => {
-                selectedLanguage = item.value
-                preference('language', selectedLanguage)
-                translate()
-                toggleMenu(false)
-                language.focus()
+        function setupMenu(name, onChange) {
+            const button = $(name)
+            const menu = $(name + '-options')
+            const options = Array.from(menu.children)
+            const saved = preference(name)
+            function select(value) {
+                button.value = value
+                for (const item of options) item.setAttribute('aria-checked', item.value === value)
             }
+            select(options.some(item => item.value === saved) ? saved : 'auto')
+            function toggle(open) {
+                menu.hidden = !open
+                button.setAttribute('aria-expanded', open)
+                if (open) menu.querySelector('[aria-checked="true"]').focus()
+            }
+            button.onclick = () => toggle(menu.hidden)
+            for (const item of options) {
+                item.onclick = () => {
+                    select(item.value)
+                    preference(name, item.value)
+                    onChange()
+                    toggle(false)
+                    button.focus()
+                }
+            }
+            function closeOutside(event) {
+                if (!menu.hidden && !button.parentElement.contains(event.target)) toggle(false)
+            }
+            document.addEventListener('click', closeOutside)
+            document.addEventListener('focusin', closeOutside)
+            button.parentElement.onkeydown = event => {
+                if (event.key === 'Escape' && !menu.hidden) {
+                    toggle(false)
+                    button.focus()
+                } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault()
+                    const direction = event.key === 'ArrowDown' ? 1 : -1
+                    const index = options.indexOf(event.target)
+                    if (index === -1) toggle(true)
+                    else options[(index + direction + options.length) % options.length].focus()
+                }
+            }
+            return button
         }
         window.addEventListener('languagechange', () => {
-            if (selectedLanguage === 'auto') translate()
+            if (language.value === 'auto') translate()
         })
-        function closeOutside(event) {
-            if (!menu.hidden && !language.parentElement.contains(event.target)) toggleMenu(false)
-        }
-        document.addEventListener('click', closeOutside)
-        document.addEventListener('focusin', closeOutside)
-        language.parentElement.onkeydown = event => {
-            if (event.key === 'Escape' && !menu.hidden) {
-                toggleMenu(false)
-                language.focus()
-            } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                event.preventDefault()
-                const direction = event.key === 'ArrowDown' ? 1 : -1
-                const index = options.indexOf(event.target)
-                if (index === -1) toggleMenu(true)
-                else options[(index + direction + options.length) % options.length].focus()
-            }
-        }
 
         const bars = Array.from(document.querySelectorAll('.bar'))
         const times = bars.map(bar => Number(bar.nextElementSibling.textContent))
@@ -831,13 +849,12 @@ md5(Uint8Array.of(1, 2, 3), <i>null</i>, <i>true</i>);
             }
         }
         function showTheme() {
-            $('theme').setAttribute('aria-pressed', root.classList.contains('dark'))
+            root.classList.toggle('dark', theme.value === 'auto' ? systemDark.matches : theme.value === 'dark')
             drawWave()
         }
-        $('theme').onclick = () => {
-            preference('theme', root.classList.toggle('dark') ? 'dark' : 'light')
-            showTheme()
-        }
+        systemDark.addEventListener('change', () => {
+            if (theme.value === 'auto') showTheme()
+        })
         function reset() {
             message.reset()
             key.reset()
