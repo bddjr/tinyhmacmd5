@@ -4,12 +4,12 @@ let $Int32Array = Int32Array
 
 let $Uint8Array = Uint8Array
 
-// K[0..63]: MD5 constants.
+// K[0..63]: negated MD5 constants. ~i is -(i + 1), and sine is odd.
 // K[64..127]: word index in the high 4 bits, rotation count in the low 5.
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
 let K = new $Int32Array(128).map((round, i) => (
   (round = i >> 4) < 4
-    ? 2 ** 32 * Math.sin(++i % Math.PI)
+    ? 2 ** 32 * Math.sin(~i % Math.PI)
     // The final OR truncates 7 + (i % 4) * 5.4 to the column maxima 7, 12, 17, 23.
     // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
     // to subtract in each round: 0001, 2333, 3110, 1222.
@@ -19,9 +19,9 @@ let K = new $Int32Array(128).map((round, i) => (
     | (311 % ~round * i + 8 % round * round % 7) << 28
 ))
 
-// K[64] is 0x00000007: its first byte is nonzero only on little-endian systems.
+// K[10] is 0x0000a44f: byte 40 is 0x4f on little-endian systems and 0 on big-endian ones.
 /** @type {<T extends { reverse(): T }>(a: T) => T} */
-let reverseOnBE = new $Uint8Array(K.buffer)[256] ? a => a : a => a.reverse()
+let reverseOnBE = new $Uint8Array(K.buffer)[40] ? a => a : a => a.reverse()
 
 // Reversing both views swaps the bytes within each word on big-endian systems.
 /** @type {<T extends { reverse(): T }>(T: new (buffer: ArrayBuffer) => T, a: Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>, _?: void) => T} */
@@ -59,8 +59,8 @@ let wordsMD5 = ((
       b = 0 | (a << step | a >>> 32 - step) + (a = d, d = c, c = b)
     ) {
       step = K[64 + j]
-      // After reading the constant, j is the one-based step number.
-      a += K[j++] + (c ^ (
+      // Subtract the negated constant and both negated terms. j then counts from 1.
+      a -= K[j++] - (c ^ (
         j > 32
           ? j > 48
             ? b | ~d       // Round 4: I
@@ -68,7 +68,7 @@ let wordsMD5 = ((
           : j > 16
             ? d & (b ^ c)  // Round 2: G
             : ~b & (c ^ d) // Round 1: F
-      )) + x[i + (step >>> 28)]
+      )) - x[i + (step >>> 28)]
     }
     output[0] += a
     output[1] += b
