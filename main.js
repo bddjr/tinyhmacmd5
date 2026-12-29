@@ -7,15 +7,16 @@ let $Uint8Array = Uint8Array
 // K[0..63]: MD5 constants.
 // K[64..127]: word index in the high 4 bits, rotation count in the low 5.
 // JS shifts use only the low 5 bits, so the packed value works as a shift count.
-let K = new $Int32Array(128).map((round, i) => (round = i >> 4) < 4
-  ? 2 ** 32 * Math.sin(++i % Math.PI)
-  // The final OR truncates 7 + (i % 4) * 5.4 to the column maxima 7, 12, 17, 23.
-  // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
-  // to subtract in each round: 0001, 2333, 3110, 1222.
-  : 7 - (7331865331 / round >> 8 * i & 3) + i % 4 * 5.4
+let K = new $Int32Array(128).map((round, i) => (
+  (round = i >> 4) < 4
+    ? 2 ** 32 * Math.sin(++i % Math.PI)
+    // The final OR truncates 7 + (i % 4) * 5.4 to the column maxima 7, 12, 17, 23.
+    // Divide by 4..7 and read the low 2 bits of each byte to get the corrections
+    // to subtract in each round: 0001, 2333, 3110, 1222.
+    : 7 - (7331865331 / round >> 8 * i & 3) + i % 4 * 5.4
     // For round = 4, 5, 6, 7 the multipliers are 1, 5, 3, 7 and offsets are 0, 1, 5, 0.
     | (i * (1 | 69 % round) + 8 % round * round % 7) << 28
-)
+))
 
 // K[64] is 0x00000007: its first byte is nonzero only on little-endian systems.
 /** @type {<T extends { reverse(): T }>(a: T) => T} */
@@ -123,36 +124,36 @@ let inputToWords = ((
  * @returns {string | Uint8Array<ArrayBuffer>} The MD5 (or HMAC‑MD5) digest, either as a hex string or a Uint8Array.
  */
 let md5 = (
-/**
- * @param {Input | number} data
- * @param {Input | Int32Array<ArrayBuffer> | null} [key]
- * @param {boolean} [raw]
- */
-(data, key, raw) => {
-  // Do not use parameter defaults to declare variables in public functions.
-  // A function-scoped var starts as undefined, so key != temp is equivalent to key != null here.
-  /** @type {undefined | boolean | Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>} */
-  var temp = key != temp
-    , [bdata, dataByteLen] = inputToWords(/** @type {Input} */(data), /** @type {*} */(temp) * 64)
+  /**
+   * @param {Input | number} data
+   * @param {Input | Int32Array<ArrayBuffer> | null} [key]
+   * @param {boolean} [raw]
+   */
+  (data, key, raw) => {
+    // Do not use parameter defaults to declare variables in public functions.
+    // A function-scoped var starts as undefined, so key != temp is equivalent to key != null here.
+    /** @type {undefined | boolean | Int32Array<ArrayBuffer> | Uint8Array<ArrayBuffer>} */
+    var temp = key != temp
+      , [bdata, dataByteLen] = inputToWords(/** @type {Input} */(data), /** @type {*} */(temp) * 64)
 
-  if (temp) {
-    // Reuse data for the key length and pad index, and temp for the outer pad.
-    [key, data] = inputToWords(/** @type {Input} */(key), 0)
-    temp = new $Int32Array(32)
-    // Zero-pad the four-word digest of a long key before reading all 16 words.
-    temp.set(data > 64 ? wordsMD5(key, data) : key)
-    for (data = 16; data;) {
-      // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
-      temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ temp[data])
+    if (temp) {
+      // Reuse data for the key length and pad index, and temp for the outer pad.
+      [key, data] = inputToWords(/** @type {Input} */(key), 0)
+      temp = new $Int32Array(32)
+      // Zero-pad the four-word digest of a long key before reading all 16 words.
+      temp.set(data > 64 ? wordsMD5(key, data) : key)
+      for (data = 16; data;) {
+        // (0x36363636 ^ 0x5c5c5c5c) == 0x6a6a6a6a
+        temp[--data] = 0x6a6a6a6a ^ (bdata[data] = 0x36363636 ^ temp[data])
+      }
+      temp.set(wordsMD5(bdata, dataByteLen), 16)
+      dataByteLen = 80
     }
-    temp.set(wordsMD5(bdata, dataByteLen), 16)
-    dataByteLen = 80
-  }
 
-  temp = toLE($Uint8Array, wordsMD5(/** @type {false | Int32Array<ArrayBuffer>} */(temp) || bdata, dataByteLen))
-  return raw
-    ? temp
-    : temp.reduce((p, v) => (v < 16 ? p + 0 : p) + v.toString(16), "")
-})
+    temp = toLE($Uint8Array, wordsMD5(/** @type {false | Int32Array<ArrayBuffer>} */(temp) || bdata, dataByteLen))
+    return raw
+      ? temp
+      : temp.reduce((p, v) => (v < 16 ? p + 0 : p) + v.toString(16), "")
+  })
 
 export default md5
