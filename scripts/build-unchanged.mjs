@@ -4,6 +4,10 @@ import { execSync } from 'node:child_process'
 
 const names = [
     "browser.min.js",
+    "README.md",
+    "README-zh.md",
+    "package.json",
+    "website/index.html",
 ]
 
 const beforeBuild = names.map(name => fs.readFileSync(name))
