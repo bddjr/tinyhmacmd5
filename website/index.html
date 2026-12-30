@@ -173,12 +173,13 @@
         .build-switch button { justify-content: center; min-height: 32px; padding: 0 12px; font: 600 14px var(--mono); border-radius: 5px; }
         .build-switch button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 4px #142b5526; }
         .build-switch small { font-weight: 400; font-size: 13px; }
-        #source-build { display: flex; margin-bottom: 12px; }
-        #source-build button { flex: 1; min-height: 36px; }
-        #source-build small { white-space: nowrap; }
+        #source-build, #usage-build { display: flex; margin-bottom: 12px; }
+        #source-build button, #usage-build button { flex: 1; min-height: 36px; }
+        .build-switch small { white-space: nowrap; }
         #demo .row { gap: 16px; }
         #demo-error { color: var(--error); margin: 0 0 16px; }
-        #usage .build-help { margin: 0 0 14px; font-size: 14px; }
+        #usage .build-help { margin: 0 0 14px; font-size: 14px; overflow-wrap: anywhere; }
+        #usage .section-title a { font-size: 14px; }
         .editor, .drop { height: 120px; border: 1px solid var(--border); border-radius: 10px; }
         .editor { display: flex; flex-direction: column; padding: 12px 14px 8px; }
         .editor:focus-within, .drop:focus-within, .drop:hover { border-color: var(--accent); box-shadow: 0 0 0 3px #527afa22; }
@@ -200,7 +201,7 @@
         .run { width: 100%; height: 46px; margin-top: 14px; border-radius: 8px; background: var(--action); color: white; justify-content: center; gap: 9px; font-weight: 600; }
         .run:enabled:hover { background: var(--hover); color: white; }
         .run:active { transform: translateY(1px); }
-        #demo, #usage { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+        #demo, #usage, #compatibility { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
         article p, dd { color: var(--muted); line-height: 1.75; }
         article a { display: inline; font-size: inherit; color: var(--accent); }
         article a:hover { text-decoration: underline; }
@@ -326,6 +327,28 @@
         .hardware th { color: var(--muted); padding-right: 16px; }
         .hardware th, .hardware td { padding-block: 7px; }
         .hardware td:last-child { white-space: normal; text-align: left; font: inherit; }
+        #compatibility { --supported: #006536; }
+        .dark #compatibility { --supported: #8be2b7; }
+        .compat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; margin-top: 20px; }
+        .compat-grid table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .compat-grid caption { text-align: left; padding-bottom: 12px; font-weight: 650; font-size: 20px; }
+        .compat-grid caption code { margin-left: 6px; color: var(--muted); font: 13px var(--mono); }
+        .compat-grid th, .compat-grid td { border: 1px solid var(--border); padding: 10px 12px; }
+        .compat-grid th { text-align: left; font-weight: 500; }
+        .compat-grid thead { background: var(--well); }
+        .compat-grid thead th:not(:first-child) { text-align: center; }
+        .compat-grid thead th:nth-child(2) { width: 28%; }
+        .compat-grid thead th:last-child { width: 32%; }
+        .compat-grid th[scope="rowgroup"] { padding-block: 6px; color: var(--muted); font-size: 13px; background: var(--well); }
+        .compat-grid td { text-align: center; white-space: nowrap; }
+        .compat-grid td:nth-child(2) { color: var(--supported); }
+        .compat-grid td svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; color: var(--muted); }
+        .compat-grid time { color: var(--muted); }
+        .compat-grid tbody tr:hover { background: var(--well); }
+        .compat-key { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--supported); }
+        #compatibility p { font-size: 14px; }
+        #compatibility a { overflow-wrap: anywhere; }
+        #compatibility .section-title { margin-bottom: 0; }
         footer {
             display: flex;
             align-items: center;
@@ -370,7 +393,8 @@
             .source-view { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
             .section-title { flex-wrap: wrap; gap: 6px; }
-            #demo, #usage { margin-top: 32px; padding-top: 26px; }
+            #demo, #usage, #compatibility { margin-top: 32px; padding-top: 26px; }
+            .compat-grid { grid-template-columns: 1fr; gap: 22px; }
             .section-title h2, article h2 { font-size: 21px; }
             header nav a span { display: none; }
             .field { margin-top: 16px; }
@@ -402,6 +426,8 @@
             .source-view { width: 100%; font-size: 12px; }
             #source-panel pre { padding: 14px 11px; min-height: calc(18lh + 28px); }
             #usage .section-title { flex-direction: row; align-items: center; }
+            #usage .section-title a { font-size: 13px; }
+            .compat-grid th, .compat-grid td { padding: 9px 6px; font-size: 13px; }
             .build-switch button { padding-inline: 8px; font-size: 13px; }
             #demo > .row { width: 100%; gap: 6px; }
             #source-panel p { min-height: calc(18lh + 28px); }
@@ -415,6 +441,8 @@
             .switch span { padding-inline: 9px; }
         }
         @media (max-width: 410px) {
+            .compat-grid th, .compat-grid td { padding-inline: 4px; font-size: 12px; }
+            .compat-grid td svg { margin-right: 3px; }
             .intro-actions svg { display: none; }
             .intro-actions a { padding-inline: 3px; }
         }
@@ -627,11 +655,12 @@
         <article id="usage">
             <div class="row section-title">
                 <h2 id="usage-title" data-zh="快速上手">Quick start</h2>
-                <div class="build-switch" role="group"></div>
+                <a href="#compatibility" data-zh="浏览器兼容性 ↓">Browser compatibility ↓</a>
             </div>
-            <p class="build-help" id="modern-help" hidden data-zh="ES2026 版需要 Uint8Array.prototype.toHex()。两个版本使用同一个 npm 包。">The ES2026 build requires Uint8Array.prototype.toHex(). Both builds ship in one npm package.</p>
             <div class="guide">
                 <div>
+                    <div class="build-switch" id="usage-build" role="group"></div>
+                    <p class="build-help" id="modern-help" hidden data-zh="ES2026 版需要 Uint8Array.prototype.toHex()。两个版本使用同一个 npm 包。">The ES2026 build requires Uint8Array.prototype.toHex(). Both builds ship in one npm package.</p>
                     <div id="usage-modes" role="group" aria-labelledby="usage-title">
                         <button id="module" aria-pressed="true" data-zh="ES 模块">ES module</button>
                         <button id="cdn" aria-pressed="false" data-zh="浏览器">Browser</button>
@@ -695,6 +724,63 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 </div>
             </div>
         </article>
+        <article id="compatibility" aria-labelledby="compat-title">
+            <div class="row section-title">
+                <h2 id="compat-title" data-zh="浏览器兼容性">Browser compatibility</h2>
+                <span class="compat-key">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><symbol id="support-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-width="2.4"/></symbol><circle cx="12" cy="12" r="10"/><use href="#support-check" x="5" y="5" width="14" height="14"/></svg>
+                    <span data-zh="从所列版本起支持">Supported from the version shown</span>
+                </span>
+            </div>
+            <p><span data-zh="两个版本都使用">Both builds use the </span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation#browser_compatibility" data-zh="幂运算符（**）">exponentiation operator (**)</a><span data-zh="，字符串输入需要 "> and need </span><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder#browser_compatibility">TextEncoder</a><span data-zh="。ES2026 版还需要 "> for string input. ES2026 also requires </span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex#browser_compatibility">Uint8Array.prototype.toHex()</a><span data-zh="。">.</span></p>
+            <div class="compat-grid">
+                <table id="compat-es2016">
+                    <caption>ES2016 <code>tinyhmacmd5</code></caption>
+                    <thead><tr><th scope="col" data-zh="浏览器">Browser</th><th scope="col" data-zh="最低版本">Min. version</th><th scope="col" data-zh="发布日期">Release date</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="3" data-zh="桌面端">Desktop</th></tr>
+                        <tr><th scope="row">Chrome</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2016-07-20">2016-07-20</time></td></tr>
+                        <tr><th scope="row">Edge</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>79</td><td><time datetime="2020-01-15">2020-01-15</time></td></tr>
+                        <tr><th scope="row">Firefox</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
+                        <tr><th scope="row">Opera</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>39</td><td><time datetime="2016-08-02">2016-08-02</time></td></tr>
+                        <tr><th scope="row">Safari</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.1</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="3" data-zh="移动端">Mobile</th></tr>
+                        <tr><th scope="row">Chrome Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2016-07-27">2016-07-27</time></td></tr>
+                        <tr><th scope="row">Firefox Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
+                        <tr><th scope="row">Opera Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>41</td><td><time datetime="2016-10-25">2016-10-25</time></td></tr>
+                        <tr><th scope="row">Safari iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                        <tr><th scope="row">Samsung Internet</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>6</td><td><time datetime="2017-08-23">2017-08-23</time></td></tr>
+                        <tr><th scope="row">WebView Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>51</td><td><time datetime="2016-06-08">2016-06-08</time></td></tr>
+                        <tr><th scope="row">WebView iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                    </tbody>
+                </table>
+                <table id="compat-es2026">
+                    <caption>ES2026 <code>tinyhmacmd5/es2026</code></caption>
+                    <thead><tr><th scope="col" data-zh="浏览器">Browser</th><th scope="col" data-zh="最低版本">Min. version</th><th scope="col" data-zh="发布日期">Release date</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="3" data-zh="桌面端">Desktop</th></tr>
+                        <tr><th scope="row">Chrome</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">Edge</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-05">2025-09-05</time></td></tr>
+                        <tr><th scope="row">Firefox</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>133</td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
+                        <tr><th scope="row">Opera</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>124</td><td><time datetime="2025-11-13">2025-11-13</time></td></tr>
+                        <tr><th scope="row">Safari</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="3" data-zh="移动端">Mobile</th></tr>
+                        <tr><th scope="row">Chrome Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">Firefox Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>133</td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
+                        <tr><th scope="row">Opera Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>92</td><td><time datetime="2025-10-08">2025-10-08</time></td></tr>
+                        <tr><th scope="row">Safari iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                        <tr><th scope="row">Samsung Internet</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>30</td><td><time datetime="2026-05-11">2026-05-11</time></td></tr>
+                        <tr><th scope="row">WebView Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">WebView iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><span data-zh="数据来源：">Source: </span><a href="https://github.com/mdn/browser-compat-data">MDN Browser Compatibility Data 8.1.14</a></p>
+        </article>
         <div id="notice" role="status"></div>
         <noscript>Enable JavaScript to calculate hashes. 请启用 JavaScript。</noscript>
     </main>
@@ -739,7 +825,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             for (const build of builds) {
                 const button = document.createElement('button')
                 button.value = button.textContent = build.name
-                if (group.id === 'source-build') {
+                if (group.id === 'source-build' || group.id === 'usage-build') {
                     const size = document.createElement('small')
                     size.textContent = build.size + ' B'
                     button.append(size)

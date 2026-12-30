@@ -4,11 +4,11 @@
 
 用纯 JavaScript 实现 MD5 和 HMAC-MD5，小巧、快速、可靠。
 
-[在线试用](https://bddjr.github.io/tinyhmacmd5/#demo) · [快速上手](#快速上手) · [API](#api) · [基准测试](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
+[项目网站](https://bddjr.github.io/tinyhmacmd5/) · [快速上手](#快速上手) · [API](#api) · [基准测试](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
 
 - **小巧**：[`browser.min.js`](browser.min.js) 仅 **899 字节**。零运行时依赖，可直接嵌入脚本。
 - **快速**：在[基准测试](#benchmark)中，计算 100 MiB 文本的 MD5 用时 **303.09 ms**，比另外四款参测的纯 JavaScript 库节省 36.7%–92.1% 的时间。
-- **可靠**：从空输入到 **513 MiB** 字节数组，MD5 和 HMAC-MD5 的测试结果均与 `node:crypto` 一致。
+- **可靠**：输入长度从 0 字节起，理论上限为 **2⁵³ − 137 字节**。实测 **513 MiB** 输入，MD5 和 HMAC-MD5 的结果均与 `node:crypto` 一致。
 
 > [!WARNING]
 > MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。
@@ -199,25 +199,31 @@ node:crypto MD5 timer: 550.555ms
 
 [ES2026 入口](#选择版本) 使用 `Uint8Array.prototype.toHex()` 输出十六进制字符串。在 Node.js 中，优先使用内置的 `node:crypto`。
 
-<details>
-<summary>浏览器版本参考</summary>
+### 浏览器兼容性
 
-- 桌面端
-  - Chrome ≥ 52 (2016-07-20)
-  - Edge ≥ 79 (2020-01-15)
-  - Firefox ≥ 52 (2017-03-07)
-  - Opera ≥ 39 (2016-08-02)
-  - Safari ≥ 10.1 (2017-03-27)
-- 移动端
-  - Chrome Android ≥ 52 (2016-07-27)
-  - Firefox for Android ≥ 52 (2017-03-07)
-  - Opera Android ≥ 41 (2016-10-25)
-  - Safari on iOS ≥ 10.3 (2017-03-27)
-  - Samsung Browser ≥ 6 (2017-08-23)
-  - WebView Android ≥ 51 (2016-06-08)
-  - WebView on iOS ≥ 10.3 (2017-03-27)
+下表列出两个浏览器脚本的最低支持版本及其发布日期，依据 [MDN 浏览器兼容性数据](https://github.com/mdn/browser-compat-data) 8.1.14 推算。
 
-</details>
+#### 桌面端
+
+| 浏览器 | ES2016 | 发布日期 | ES2026 | 发布日期 |
+| --- | ---: | --- | ---: | --- |
+| Chrome | 52 | 2016-07-20 | 140 | 2025-09-02 |
+| Edge | 79 | 2020-01-15 | 140 | 2025-09-05 |
+| Firefox | 52 | 2017-03-07 | 133 | 2024-11-26 |
+| Opera | 39 | 2016-08-02 | 124 | 2025-11-13 |
+| Safari | 10.1 | 2017-03-27 | 18.2 | 2024-12-11 |
+
+#### 移动端
+
+| 浏览器 | ES2016 | 发布日期 | ES2026 | 发布日期 |
+| --- | ---: | --- | ---: | --- |
+| Chrome Android | 52 | 2016-07-27 | 140 | 2025-09-02 |
+| Firefox Android | 52 | 2017-03-07 | 133 | 2024-11-26 |
+| Opera Android | 41 | 2016-10-25 | 92 | 2025-10-08 |
+| Safari iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
+| Samsung Internet | 6 | 2017-08-23 | 30 | 2026-05-11 |
+| WebView Android | 51 | 2016-06-08 | 140 | 2025-09-02 |
+| WebView iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
 
 ## 本地开发
 

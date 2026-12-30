@@ -4,11 +4,11 @@ English | [简体中文](README-zh.md)
 
 A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
-[Live demo](https://bddjr.github.io/tinyhmacmd5/#demo) · [Quick start](#quick-start) · [API](#api) · [Benchmarks](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
+[Website](https://bddjr.github.io/tinyhmacmd5/) · [Quick start](#quick-start) · [API](#api) · [Benchmarks](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
 
 - **Tiny**: [`browser.min.js`](browser.min.js) is only **899 Bytes**. No runtime dependencies. Embed it directly in your script.
 - **Fast**: In our [benchmark](#benchmark), hashing 100 MiB of text took **303.09 ms**, 36.7%–92.1% less time than the four other pure JavaScript libraries tested.
-- **Reliable**: Tested with inputs ranging from empty strings to **513 MiB** byte arrays. Both MD5 and HMAC-MD5 results matched `node:crypto`.
+- **Reliable**: Input lengths start at 0 bytes, with a theoretical maximum of **2⁵³ − 137 bytes**. On a **513 MiB** input, both MD5 and HMAC-MD5 matched `node:crypto`.
 
 > [!WARNING]
 > MD5 is cryptographically broken. Do not use it for password storage, digital signatures or certificate verification.
@@ -199,25 +199,31 @@ The default build uses ES2016 syntax, including the [exponentiation operator (`*
 
 The [ES2026 entry](#choose-a-build) uses `Uint8Array.prototype.toHex()` for hex output. In Node.js, prefer the built-in `node:crypto` module.
 
-<details>
-<summary>Browser version reference</summary>
+### Browser compatibility
 
-- Desktop
-  - Chrome ≥ 52 (2016-07-20)
-  - Edge ≥ 79 (2020-01-15)
-  - Firefox ≥ 52 (2017-03-07)
-  - Opera ≥ 39 (2016-08-02)
-  - Safari ≥ 10.1 (2017-03-27)
-- Mobile
-  - Chrome Android ≥ 52 (2016-07-27)
-  - Firefox for Android ≥ 52 (2017-03-07)
-  - Opera Android ≥ 41 (2016-10-25)
-  - Safari on iOS ≥ 10.3 (2017-03-27)
-  - Samsung Browser ≥ 6 (2017-08-23)
-  - WebView Android ≥ 51 (2016-06-08)
-  - WebView on iOS ≥ 10.3 (2017-03-27)
+Minimum browser versions and their release dates for each build, estimated from [MDN Browser Compatibility Data](https://github.com/mdn/browser-compat-data) 8.1.14.
 
-</details>
+#### Desktop
+
+| Browser | ES2016 | Release date | ES2026 | Release date |
+| --- | ---: | --- | ---: | --- |
+| Chrome | 52 | 2016-07-20 | 140 | 2025-09-02 |
+| Edge | 79 | 2020-01-15 | 140 | 2025-09-05 |
+| Firefox | 52 | 2017-03-07 | 133 | 2024-11-26 |
+| Opera | 39 | 2016-08-02 | 124 | 2025-11-13 |
+| Safari | 10.1 | 2017-03-27 | 18.2 | 2024-12-11 |
+
+#### Mobile
+
+| Browser | ES2016 | Release date | ES2026 | Release date |
+| --- | ---: | --- | ---: | --- |
+| Chrome Android | 52 | 2016-07-27 | 140 | 2025-09-02 |
+| Firefox Android | 52 | 2017-03-07 | 133 | 2024-11-26 |
+| Opera Android | 41 | 2016-10-25 | 92 | 2025-10-08 |
+| Safari iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
+| Samsung Internet | 6 | 2017-08-23 | 30 | 2026-05-11 |
+| WebView Android | 51 | 2016-06-08 | 140 | 2025-09-02 |
+| WebView iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
 
 ## Development
 
