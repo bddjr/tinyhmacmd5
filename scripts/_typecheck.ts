@@ -2,6 +2,9 @@
 // No need to run it.
 
 import md5 from "tinyhmacmd5"
+import md5ES2026 from "tinyhmacmd5/es2026"
+
+const sameAPI: typeof md5 = md5ES2026
 
 let s: string
 

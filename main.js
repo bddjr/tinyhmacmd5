@@ -122,10 +122,10 @@ let inputToWords = ((
 )
 
 /**
- * Computes the MD5 hash of the input data.  
- * If a key is provided, computes HMAC-MD5.  
- * By default, returns the hash as a lowercase hexadecimal string.  
- * If `raw` is true, returns a Uint8Array.  
+ * Computes the MD5 hash of the input data.
+ * If a key is provided, computes HMAC-MD5.
+ * By default, returns the hash as a lowercase hexadecimal string.
+ * If `raw` is true, returns a Uint8Array.
  *
  * @type {(data: Input, key?: Input | null, raw?: boolean) => string | Uint8Array<ArrayBuffer>}
  * @param data The input data to hash. Strings are UTF‑8 encoded.

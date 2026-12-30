@@ -39,6 +39,21 @@ md5("abc", "key");  // "d2fe98063f876b03193afb49b4979591"
 
 </details>
 
+### Choose a build
+
+Both builds ship in the same package and share the same API and TypeScript declarations. Import just one:
+
+| Build | Module specifier | Browser script | Size |
+| --- | --- | --- | ---: |
+| ES2016 (default) | `tinyhmacmd5` | [browser.min.js](browser.min.js) | 899 B |
+| ES2026 | `tinyhmacmd5/es2026` | [es2026/browser.min.js](es2026/browser.min.js) | 861 B |
+
+For runtimes with `Uint8Array.prototype.toHex()`, replace the default import with:
+
+```js
+import md5 from "tinyhmacmd5/es2026";
+```
+
 ### Browser
 
 Load the script from UNPKG to use `md5` as a global function.
@@ -56,9 +71,15 @@ Alternatively, replace the first line with the [jsDelivr](https://www.jsdelivr.c
 <script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5"></script>
 ```
 
+For ES2026, use the explicit script path on [UNPKG](https://unpkg.com/tinyhmacmd5/es2026/browser.min.js) or [jsDelivr](https://cdn.jsdelivr.net/npm/tinyhmacmd5/es2026/browser.min.js):
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5/es2026/browser.min.js"></script>
+```
+
 ### Inline
 
-Paste the contents of [`browser.min.js`](browser.min.js) at the start of your script. It declares `md5` with `var`, so no import is needed. You can put this optional source comment above it:
+Paste the contents of either browser script at the start of your script. It declares `md5` with `var`, so no import is needed. You can put this optional source comment above it:
 
 ```js
 // https://npmjs.com/tinyhmacmd5
@@ -115,7 +136,7 @@ The theoretical range is 0 to 2⁵³ − 137 bytes. Available memory and runtime
 
 ## Benchmark
 
-Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
+These measurements use the default ES2016 build. Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
 
 ### 100 MiB text · MD5
 
@@ -176,7 +197,7 @@ node:crypto MD5 timer: 550.555ms
 
 The default build uses ES2016 syntax, including the [exponentiation operator (`**`)](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Exponentiation). String inputs require [`TextEncoder`](https://developer.mozilla.org/docs/Web/API/TextEncoder).
 
-For runtimes with `Uint8Array.prototype.toHex()`, the [`es2026` branch](https://github.com/bddjr/tinyhmacmd5/tree/es2026) offers a smaller build. In Node.js, prefer the built-in `node:crypto` module.
+The [ES2026 entry](#choose-a-build) uses `Uint8Array.prototype.toHex()` for hex output. In Node.js, prefer the built-in `node:crypto` module.
 
 <details>
 <summary>Browser version reference</summary>
@@ -208,7 +229,7 @@ pnpm test
 pnpm benchmark
 ```
 
-`pnpm test` rebuilds the library and runs the correctness tests. Run `pnpm build:unchanged` to check that rebuilding reproduces the committed files.
+Edit [main.js](main.js) and run `pnpm build` to regenerate both browser scripts and `es2026/main.js`. `pnpm test` builds and tests both versions. Run `pnpm build:unchanged` to check that rebuilding reproduces the committed files.
 
 ## License
 

@@ -39,6 +39,21 @@ md5("abc", "key");  // "d2fe98063f876b03193afb49b4979591"
 
 </details>
 
+### 选择版本
+
+一次安装即可使用两个版本。它们共用相同的 API 和 TypeScript 类型声明，按需导入其中一个即可。
+
+| 版本 | 导入路径 | 浏览器脚本 | 体积 |
+| --- | --- | --- | ---: |
+| ES2016（默认） | `tinyhmacmd5` | [browser.min.js](browser.min.js) | 899 B |
+| ES2026 | `tinyhmacmd5/es2026` | [es2026/browser.min.js](es2026/browser.min.js) | 861 B |
+
+如果运行环境支持 `Uint8Array.prototype.toHex()`，可将默认导入替换为：
+
+```js
+import md5 from "tinyhmacmd5/es2026";
+```
+
 ### 浏览器
 
 通过 UNPKG 加载脚本后，即可调用全局函数 `md5`。
@@ -56,9 +71,15 @@ md5("abc", "key");  // "d2fe98063f876b03193afb49b4979591"
 <script src="https://cdn.jsdelivr.net/npm/tinyhmacmd5"></script>
 ```
 
+使用 ES2026 版时，请在 [UNPKG](https://unpkg.com/tinyhmacmd5/es2026/browser.min.js) 或 [jsDelivr](https://cdn.jsdelivr.net/npm/tinyhmacmd5/es2026/browser.min.js) 上指定完整脚本路径：
+
+```html
+<script src="https://unpkg.com/tinyhmacmd5/es2026/browser.min.js"></script>
+```
+
 ### 直接嵌入
 
-把 [`browser.min.js`](browser.min.js) 的完整内容放在脚本开头。它通过 `var` 定义 `md5`，无需导入。可在前面加一行来源注释：
+任选上表中的一个浏览器脚本，把完整内容放在脚本开头。它通过 `var` 定义 `md5`，无需导入。可在前面加一行来源注释：
 
 ```js
 // https://npmjs.com/tinyhmacmd5
@@ -115,7 +136,7 @@ md5([0, 1, 127, 255, -9]);             // "47e3385934cd3e9abefb2f87c3bd4288"
 
 ## Benchmark
 
-以下为项目测试机上的结果，耗时越短越好。`node:crypto` 是 Node.js 原生实现，单独作为对照，不计入纯 JavaScript 库的比较。
+以下为默认 ES2016 版在项目测试机上的结果，耗时越短越好。`node:crypto` 是 Node.js 原生实现，单独作为对照，不计入纯 JavaScript 库的比较。
 
 ### 100 MiB 文本 · MD5
 
@@ -176,7 +197,7 @@ node:crypto MD5 timer: 550.555ms
 
 默认版本使用 ES2016 语法，包括[幂运算符（`**`）](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Exponentiation)。字符串输入需要 [`TextEncoder`](https://developer.mozilla.org/docs/Web/API/TextEncoder)。
 
-如果运行环境支持 `Uint8Array.prototype.toHex()`，可选用体积更小的 [`es2026` 分支](https://github.com/bddjr/tinyhmacmd5/tree/es2026)。在 Node.js 中，优先使用内置的 `node:crypto`。
+[ES2026 入口](#选择版本) 使用 `Uint8Array.prototype.toHex()` 输出十六进制字符串。在 Node.js 中，优先使用内置的 `node:crypto`。
 
 <details>
 <summary>浏览器版本参考</summary>
@@ -208,7 +229,7 @@ pnpm test
 pnpm benchmark
 ```
 
-`pnpm test` 会重新构建并运行正确性测试。只想检查构建产物与仓库是否一致时，可运行 `pnpm build:unchanged`。
+修改 [main.js](main.js) 后，运行 `pnpm build` 即可生成两个版本的浏览器脚本和 `es2026/main.js`。用 `pnpm test` 构建并测试两个版本，用 `pnpm build:unchanged` 检查构建产物与仓库是否一致。
 
 ## 许可证
 

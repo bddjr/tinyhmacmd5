@@ -9,6 +9,9 @@
     <link rel="canonical" href="https://bddjr.github.io/tinyhmacmd5/">
     <meta name="description" content="Calculate MD5 and HMAC-MD5 hashes of text and files in your browser with tinyhmacmd5, a 899-byte JavaScript library.">
     <meta name="color-scheme" content="light dark">
+    <script id="es2026-script">{let e=Int32Array,r=Uint8Array,t=33686018,n=new e(128).map((e,r)=>(e=r>>4)<4?2**32*Math.sin(~r%Math.PI):7-(7331865331/e>>8*r&3)+r%4*5.4|311%~e*r-932/e%9<<28),f=new r(n.buffer)[40]?e=>e:e=>e.reverse(),o=(e,r)=>f(new e(f(r).buffer)),a=(r,f,o=8,a=121*t/15,w=68*t^a,s=e.of(~w,~a,w,a),h=r.length)=>{for(r[h-1]=f/2**29,r[(f-f%4)/4]|=128<<(r[h-2]=f<<3);o<h;o+=16){let{0:e,1:t,2:f,3:h}=s;for(w=0;w<64;t=0|(e<<a|e>>>32-a)+(e=h,h=f,f=t))a=n[64+w],e-=n[w++]-(f^(w>32?w>48?t|~h:t^h:w>16?h&(t^f):~t&(f^h)))-r[o+(a>>28)];s[0]+=e,s[1]+=t,s[2]+=f,s[3]+=h}return s},w=(t,n,f=n+((typeof t)[2]>"o"?t=(new TextEncoder).encode(t):t).length,a=new r(f+72-(f+8&63)))=>[o(e,a,a.set(t,n)),f];var md5=(n,f,s)=>{var h=f!=h,[l,u]=w(n,64*h);if(h){for([f,n]=w(f,0),(h=new e(32)).set(n>64?a(f,n):f),n=16;n;)l[--n]=53*t^(h[n]^=46*t);h.set(a(l,u),16),u=80}return h=o(r,a(h||l,u)),s?h:h.toHex()}}</script>
+    <!-- Both standalone scripts declare md5. Keep the first before loading the default. -->
+    <script>const md5ES2026 = md5</script>
     <script id="browser-script">{let e=Int32Array,r=Uint8Array,t=33686018,n=new e(128).map((e,r)=>(e=r>>4)<4?2**32*Math.sin(~r%Math.PI):7-(7331865331/e>>8*r&3)+r%4*5.4|311%~e*r-932/e%9<<28),f=new r(n.buffer)[40]?e=>e:e=>e.reverse(),o=(e,r)=>f(new e(f(r).buffer)),a=(r,f,o=8,a=121*t/15,w=68*t^a,s=e.of(~w,~a,w,a),u=r.length)=>{for(r[u-1]=f/2**29,r[(f-f%4)/4]|=128<<(r[u-2]=f<<3);o<u;o+=16){let{0:e,1:t,2:f,3:u}=s;for(w=0;w<64;t=0|(e<<a|e>>>32-a)+(e=u,u=f,f=t))a=n[64+w],e-=n[w++]-(f^(w>32?w>48?t|~u:t^u:w>16?u&(t^f):~t&(f^u)))-r[o+(a>>28)];s[0]+=e,s[1]+=t,s[2]+=f,s[3]+=u}return s},w=(t,n,f=n+((typeof t)[2]>"o"?t=(new TextEncoder).encode(t):t).length,a=new r(f+72-(f+8&63)))=>[o(e,a,a.set(t,n)),f];var md5=(n,f,s)=>{var u=f!=u,[d,h]=w(n,64*u);if(u){for([f,n]=w(f,0),(u=new e(32)).set(n>64?a(f,n):f),n=16;n;)d[--n]=53*t^(u[n]^=46*t);u.set(a(d,h),16),h=80}return u=o(r,a(u||d,h)),s?u:u.reduce((e,r)=>(r<16?e+0:e)+r.toString(16),"")}}</script>
     <style>
         :root {
@@ -166,6 +169,16 @@
         .switch svg { width: 15px; height: 15px; }
         .switch input:checked + span { background: var(--panel); color: var(--accent); box-shadow: 0 1px 4px #142b5526; }
         .switch label:hover span { color: var(--accent); }
+        .build-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--well); }
+        .build-switch button { justify-content: center; min-height: 32px; padding: 0 12px; font: 600 14px var(--mono); border-radius: 5px; }
+        .build-switch button[aria-pressed="true"] { background: var(--panel); color: var(--accent); box-shadow: 0 1px 4px #142b5526; }
+        .build-switch small { font-weight: 400; font-size: 13px; }
+        #source-build { display: flex; margin-bottom: 12px; }
+        #source-build button { flex: 1; min-height: 36px; }
+        #source-build small { white-space: nowrap; }
+        #demo .row { gap: 16px; }
+        #demo-error { color: var(--error); margin: 0 0 16px; }
+        #usage .build-help { margin: 0 0 14px; font-size: 14px; }
         .editor, .drop { height: 120px; border: 1px solid var(--border); border-radius: 10px; }
         .editor { display: flex; flex-direction: column; padding: 12px 14px 8px; }
         .editor:focus-within, .drop:focus-within, .drop:hover { border-color: var(--accent); box-shadow: 0 0 0 3px #527afa22; }
@@ -244,22 +257,30 @@
         pre .bracket-0 { color: #ffd700; }
         pre .bracket-1 { color: #da70d6; }
         pre .bracket-2 { color: #179fff; }
-        #source-panel {
+        .source-view {
             container-type: inline-size;
             width: calc(51.5ch + 44px);
             max-width: 100%;
             font: 14px var(--mono);
+        }
+        #source-panel {
             outline: 1px solid #ffffff1a;
             box-shadow: 0 16px 40px -16px #111b3440, 0 3px 8px #111b340a;
         }
         #source-panel .row { padding-left: 20px; }
-        #source-panel .row code { font: 14px system-ui, sans-serif; }
+        #source-panel .row code { font: 14px system-ui, sans-serif; white-space: nowrap; }
         #source-panel .row code::before { content: "JS"; color: #cbcb41; font: bold 13px var(--mono); margin-right: 9px; }
         #source-size { color: #aeb5bd; font: 13px system-ui, sans-serif; white-space: nowrap; }
-        #source-panel pre { font-size: inherit; line-height: 1.45; word-break: break-all; font-variant-ligatures: none; }
+        #source-panel pre { font-size: inherit; line-height: 1.45; min-height: calc(18lh + 36px); word-break: break-all; font-variant-ligatures: none; }
+        #source-code { display: block; }
         #source-panel p { display: grid; place-items: center; min-height: calc(18lh + 36px); margin: 0; line-height: 1.45; color: #ccc; }
-        @container (max-width: 420px) {
+        @container (max-width: 465px) {
             #copy-source span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+        }
+        @container (max-width: 355px) {
+            #source-panel .row code { font-size: 12px; }
+            #source-panel .row code::before { display: none; }
+            #source-size { font-size: 11px; }
         }
         h3 { margin: 0; font-size: 17px; }
         dl { margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
@@ -330,7 +351,7 @@
         #notice { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px; border-radius: 9px; background: var(--ink); color: var(--panel); font-size: 14px; text-align: center; }
         #notice:empty { display: none; }
         @media (max-width: 990px) {
-            #source-panel { font-size: 12px; }
+            .source-view { font-size: 12px; }
             .wrap { width: calc(100% - 40px); }
             .workspace { gap: 16px; }
             section { padding: 0 18px 22px; }
@@ -346,7 +367,7 @@
             .wrap { max-width: 600px; }
             .workspace { grid-template-columns: 1fr; }
             .intro { padding: 40px 0; }
-            #source-panel { justify-self: center; font-size: 14px; }
+            .source-view { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
             .section-title { flex-wrap: wrap; gap: 6px; }
             #demo, #usage { margin-top: 32px; padding-top: 26px; }
@@ -378,8 +399,11 @@
             .bench td, .bench th { font-size: 13px; }
             .section-title { align-items: flex-start; flex-direction: column; }
             pre { padding: 16px; font-size: 13px; }
-            #source-panel { width: 100%; font-size: 12px; }
-            #source-panel pre { padding: 14px 11px; }
+            .source-view { width: 100%; font-size: 12px; }
+            #source-panel pre { padding: 14px 11px; min-height: calc(18lh + 28px); }
+            #usage .section-title { flex-direction: row; align-items: center; }
+            .build-switch button { padding-inline: 8px; font-size: 13px; }
+            #demo > .row { width: 100%; gap: 6px; }
             #source-panel p { min-height: calc(18lh + 28px); }
             #usage-modes button { font-size: 13px; }
             #source-panel .row { padding-inline: 12px 6px; }
@@ -398,7 +422,7 @@
             .features h2 { gap: 8px; }
             .features .metric { font-size: 16px; }
             .tagline { font-size: 32px; }
-            #source-panel { font-size: 11px; }
+            .source-view { font-size: 11px; }
             #source-panel .row code::before { display: none; }
             #source-size { font-size: 12px; }
             .tagline:lang(en) { font-size: 26px; }
@@ -481,11 +505,11 @@
                 <div class="features">
                     <div>
                         <h2><span data-zh="小巧">Tiny</span><span class="metric" id="build-size"></span></h2>
-                        <p data-zh="压缩后的浏览器脚本只有 899 字节，包含完整的 MD5 和 HMAC-MD5 实现。无需依赖，可直接嵌入网页。">The minified browser script is 899 bytes. It contains the complete MD5 and HMAC-MD5 implementation, ready to embed without dependencies.</p>
+                        <p data-zh="两个版本都包含完整的 MD5 和 HMAC-MD5 实现。ES2016 兼容更多浏览器，ES2026 借助原生 toHex() 进一步缩小体积。">Both builds include MD5 and HMAC-MD5. ES2016 works in more browsers. ES2026 uses native toHex() for a smaller script.</p>
                     </div>
                     <div>
                         <h2><span data-zh="快速">Fast</span><span class="metric" id="hash-time"></span></h2>
-                        <p><span data-zh="在 100 MiB 文本的 MD5 测试中，耗时比其他四款参测的纯 JavaScript 库少 ">Hashing 100 MiB of text took </span><strong>36.7%–92.1%</strong><span data-zh="。每个数据块都复用预先算好的 64 步字索引和移位量。"> less time than the four other pure JavaScript libraries tested. Each block reuses the precomputed indices and rotations for all 64 steps.</span></p>
+                        <p><span data-zh="在 100 MiB 文本的 MD5 测试中，ES2016 版耗时比其他四款参测的纯 JavaScript 库少 ">Hashing 100 MiB of text with the ES2016 build took </span><strong>36.7%–92.1%</strong><span data-zh="。每个数据块都复用预先算好的 64 步字索引和移位量。"> less time than the four other pure JavaScript libraries tested. Each block reuses the precomputed indices and rotations for all 64 steps.</span></p>
                     </div>
                     <div>
                         <h2><span data-zh="可靠">Reliable</span><span class="metric" data-zh="实测 513 MiB 输入">513 MiB input tested</span></h2>
@@ -496,25 +520,28 @@
                         </aside>
                     </div>
                 </div>
-                <div class="snippet" id="source-panel">
-                    <div class="row">
-                        <code>browser.min.js</code>
-                        <span id="source-size"><span id="source-grid">51 × 18</span><span id="source-total" hidden> · <span id="source-count"></span> <span data-zh="字">chars</span></span></span>
-                        <button id="copy-source" disabled>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
-                            <span data-zh="复制代码">Copy code</span>
-                        </button>
+                <div class="source-view">
+                    <div class="build-switch" id="source-build" role="group"></div>
+                    <div class="snippet" id="source-panel">
+                        <div class="row">
+                            <code id="source-name">browser.min.js</code>
+                            <span id="source-size"><span id="source-grid">51 × 18</span><span id="source-total" hidden> · <span id="source-count"></span> <span data-zh="字">chars</span></span></span>
+                            <button id="copy-source" disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>
+                                <span data-zh="复制代码">Copy code</span>
+                            </button>
+                        </div>
+                        <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
+                        <p id="source-error" hidden data-zh="无法加载代码预览。">Code preview unavailable.</p>
+                        <pre hidden><code id="source-code"></code></pre>
                     </div>
-                    <p id="source-loading" data-zh="正在加载代码…">Loading code…</p>
-                    <p id="source-error" hidden data-zh="无法加载代码预览。">Code preview unavailable.</p>
-                    <pre hidden><code id="source-code"></code></pre>
                 </div>
             </div>
             <div class="row section-title" id="benchmarks">
                 <h2 data-zh="基准测试">Benchmarks</h2>
                 <a id="benchmark-source" href="https://github.com/bddjr/tinyhmacmd5#benchmark" data-zh="查看原始数据 ↗">View source data ↗</a>
             </div>
-            <p id="benchmark-note"><span data-zh="耗时越短越好。在项目根目录运行 ">Lower times are better. Run </span><code>pnpm benchmark</code><span data-zh=" 即可复测。"> in the project directory to repeat these tests.</span></p>
+            <p id="benchmark-note"><span data-zh="以下为 ES2016 版的测试结果，耗时越短越好。在项目根目录运行 ">ES2016 build. Lower times are better. Run </span><code>pnpm benchmark</code><span data-zh=" 即可复测。"> in the project directory to repeat these tests.</span></p>
             <div class="guide">
                 <table class="bench">
                     <caption data-zh="100 MiB 文本 · MD5">100 MiB text · MD5</caption>
@@ -564,12 +591,16 @@
             </div>
         </article>
         <div class="row section-title" id="demo">
-            <h2 data-zh="在线试用">Live demo</h2>
+            <div class="row">
+                <h2 data-zh="在线试用">Live demo</h2>
+                <div class="build-switch" role="group"></div>
+            </div>
             <p>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 11.5l2.5 2.5 5-5"/></svg>
                 <span data-zh="计算在本地完成，数据不会上传。">All calculations run locally in your browser.</span>
             </p>
         </div>
+        <p id="demo-error" hidden data-zh="此浏览器不支持 Uint8Array.prototype.toHex()，请切换至 ES2016 试用。">This browser lacks Uint8Array.prototype.toHex(). Select ES2016 to run the demo.</p>
         <div class="workspace">
             <section id="inputs">
                 <div class="row heading">
@@ -594,7 +625,11 @@
             </section>
         </div>
         <article id="usage">
-            <h2 class="section-title" id="usage-title" data-zh="快速上手">Quick start</h2>
+            <div class="row section-title">
+                <h2 id="usage-title" data-zh="快速上手">Quick start</h2>
+                <div class="build-switch" role="group"></div>
+            </div>
+            <p class="build-help" id="modern-help" hidden data-zh="ES2026 版需要 Uint8Array.prototype.toHex()。两个版本使用同一个 npm 包。">The ES2026 build requires Uint8Array.prototype.toHex(). Both builds ship in one npm package.</p>
             <div class="guide">
                 <div>
                     <div id="usage-modes" role="group" aria-labelledby="usage-title">
@@ -689,6 +724,36 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         const systemDark = matchMedia('(prefers-color-scheme: dark)')
         let zh
         const tr = (en, cn) => zh ? cn : en
+        const builds = [
+            { name: 'ES2016', path: '', script: 'browser-script', hash: md5 },
+            { name: 'ES2026', path: '/es2026', script: 'es2026-script', hash: md5ES2026 }
+        ]
+        for (const build of builds) {
+            build.source = $(build.script).textContent
+            build.size = new Blob([build.source]).size
+            build.file = (build.path ? 'es2026/' : '') + 'browser.min.js'
+        }
+        const selectors = document.querySelectorAll('.build-switch')
+        let selected = builds[0]
+        for (const group of selectors) {
+            for (const build of builds) {
+                const button = document.createElement('button')
+                button.value = button.textContent = build.name
+                if (group.id === 'source-build') {
+                    const size = document.createElement('small')
+                    size.textContent = build.size + ' B'
+                    button.append(size)
+                }
+                button.onclick = () => {
+                    if (selected === build) return
+                    selected = build
+                    renderBuild()
+                    plain.refreshBuild()
+                    keyed.refreshBuild()
+                }
+                group.append(button)
+            }
+        }
 
         function createInput(id, en, cn, example) {
             const group = document.createElement('div')
@@ -763,7 +828,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         const key = createInput('key', 'HMAC key', 'HMAC 密钥', 'HMAC key 🔑')
 
         // File I/O is outside the measured interval.
-        async function calculate(data, secret) {
+        async function calculate(data, secret, hashFn) {
             function read(input) {
                 if (input == null || typeof input === 'string') return input
                 if (input.bytes) return input.bytes()
@@ -777,7 +842,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             }
             const [bytes, key] = await Promise.all([read(data), read(secret)])
             const start = performance.now()
-            const hash = md5(bytes, key)
+            const hash = hashFn(bytes, key)
             return { hash, time: performance.now() - start }
         }
 
@@ -819,7 +884,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         window.addEventListener('pageshow', updateCommand)
         $('install').onclick = () => copyText($('command'), tr('install command', '安装命令'))
         $('copy-code').onclick = () => copyText($('example'), tr('code', '代码'))
-        $('copy-source').onclick = () => copyText($('source-code'), 'browser.min.js')
+        $('copy-source').onclick = () => copyText($('source-code'), selected.file)
 
         // Highlight the browser build and examples without changing their copyable text.
         function highlight(code, source) {
@@ -873,32 +938,54 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             fragment.append(source.slice(offset))
             code.replaceChildren(fragment)
         }
-        highlight($('import'), $('import').textContent)
         highlight($('example-js'), $('example-js').textContent)
 
-        async function previewSource() {
+        function renderBuild() {
+            for (const group of selectors) {
+                for (const button of group.children) {
+                    button.setAttribute('aria-pressed', button.value === selected.name)
+                }
+            }
+            const modern = selected === builds[1]
+            $('modern-help').hidden = !modern
+            $('demo-error').hidden = !modern || typeof Uint8Array.prototype.toHex === 'function'
+            $('source-name').textContent = selected.file
+            $('build-size').textContent = selected.size + ' B'
+            updateSize()
+            highlight($('import'), 'import md5 from "tinyhmacmd5' + selected.path + '";')
+            updateProvider()
+            $('inline-code').replaceChildren()
+            previewSource()
+        }
+        function updateSize() {
+            document.querySelector('.size-line').textContent = tr('in ' + selected.size + ' bytes', '仅 ' + selected.size + ' 字节')
+        }
+        const sourceObserver = new ResizeObserver(([entry]) => {
+            const code = entry.target
+            const first = document.createTreeWalker(code, NodeFilter.SHOW_TEXT).nextNode()
+            if (!first) return
+            const glyph = document.createRange()
+            glyph.setStart(first, 0)
+            glyph.setEnd(first, 1)
+            const width = glyph.getBoundingClientRect().width
+            if (!width) return
+            const columns = Math.floor(entry.contentRect.width / width)
+            const rows = Math.round(entry.contentRect.height / parseFloat(getComputedStyle(code).lineHeight))
+            $('source-grid').textContent = columns + ' × ' + rows
+        })
+        function previewSource() {
             const code = $('source-code')
             try {
-                const source = $('browser-script').textContent
+                const source = selected.source
                 if (!source || source.trimStart().startsWith('<')) throw new Error('Invalid script')
-                $('build-size').textContent = new Blob([source]).size + ' B'
                 highlight(code, source)
                 $('source-count').textContent = source.length
-                $('source-total').hidden = code.parentElement.hidden = false
-                // Measure the wrapped monospace text without inserting line breaks into the source.
-                const glyph = document.createRange()
-                const first = document.createTreeWalker(code, NodeFilter.SHOW_TEXT).nextNode()
-                glyph.setStart(first, 0)
-                glyph.setEnd(first, 1)
-                new ResizeObserver(([entry]) => {
-                    const width = glyph.getBoundingClientRect().width
-                    if (!width) return
-                    const columns = Math.round(code.getBoundingClientRect().width / width)
-                    const rows = Math.round(entry.contentRect.height / parseFloat(getComputedStyle(code).lineHeight))
-                    $('source-grid').textContent = columns + ' × ' + rows
-                }).observe(code.parentElement)
+                $('source-total').hidden = $('source-size').hidden = code.parentElement.hidden = false
+                $('source-error').hidden = true
+                sourceObserver.observe(code)
                 $('copy-source').disabled = false
             } catch {
+                $('copy-source').disabled = code.parentElement.hidden = true
                 $('source-size').hidden = true
                 $('source-error').hidden = false
             } finally {
@@ -906,13 +993,11 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 updateInline()
             }
         }
-        document.addEventListener('DOMContentLoaded', previewSource)
         function updateInline() {
             const inline = !$('inline-source').hidden
             const unavailable = inline && $('copy-source').disabled
             if (inline && !unavailable && !$('inline-code').hasChildNodes()) {
-                $('inline-code').append($('source-code').cloneNode(true))
-                $('inline-code').firstChild.removeAttribute('id')
+                $('inline-code').append(...$('source-code').cloneNode(true).childNodes)
             }
             $('inline-status').hidden = !unavailable
             $('example').parentElement.hidden = $('copy-code').disabled = unavailable
@@ -921,7 +1006,8 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         }
         function updateProvider() {
             const provider = $('providers').querySelector('input:checked')
-            $('cdn-url').textContent = '"' + provider.value + 'tinyhmacmd5"'
+            const path = selected.path ? '/' + selected.file : ''
+            $('cdn-url').textContent = '"' + provider.value + 'tinyhmacmd5' + path + '"'
         }
         $('providers').onchange = updateProvider
         window.addEventListener('pageshow', updateProvider)
@@ -968,7 +1054,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 copy.disabled = !hash
                 copy.title = tr('Copy ' + name, '复制 ' + name)
                 copy.setAttribute('aria-label', copy.title)
-                button.disabled = !!busy || typeof md5 !== 'function'
+                button.disabled = !!busy || !$('demo-error').hidden || typeof selected.hash !== 'function'
                 button.querySelector('span').textContent = busy
                     ? tr('Calculating…', '计算中…')
                     : tr('Calculate ', '计算 ') + name
@@ -988,17 +1074,23 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                     result = value
                     update()
                 }
-                if (typeof md5 !== 'function') return finish({ error: 'load' })
+                if (!$('demo-error').hidden) return
+                if (typeof selected.hash !== 'function') return finish({ error: 'load' })
                 if (data === undefined) return finish({ error: 'data' })
                 if (secret === undefined) return finish({ error: 'key' })
                 result = { busy: true }
                 update()
-                calculate(data, secret).then(finish, () => finish({ error: 'compute' }))
+                calculate(data, secret, selected.hash).then(finish, () => finish({ error: 'compute' }))
             }
 
             button.onclick = run
             copy.onclick = () => copyText(output, name)
-            return { update, run, clear }
+            function refreshBuild() {
+                const short = value => typeof value === 'string' && value.length <= 65536
+                if (result.hash && short(message.value()) && (id === 'md5' || short(key.value()))) run()
+                else clear()
+            }
+            return { update, run, clear, refreshBuild }
         }
 
         const plain = createResult('md5', 'MD5')
@@ -1015,6 +1107,9 @@ md5(Uint8Array.of(1, 2, 3), null, true);
             $('install').title = tr('Copy install command', '复制安装命令')
             $('install').setAttribute('aria-label', $('install').title)
             $('managers').setAttribute('aria-label', tr('Package manager', '包管理器'))
+            for (const group of selectors) group.setAttribute('aria-label', tr('JavaScript build', 'JavaScript 版本'))
+            $('copy-source').title = tr('Copy source', '复制源码')
+            updateSize()
             updateInline()
             $('benchmark-source').href = 'https://github.com/bddjr/tinyhmacmd5' + tr('', '/blob/main/README-zh.md') + '#benchmark'
             language.title = tr('Language', '语言')
@@ -1095,6 +1190,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         $('reset').onclick = reset
         showTheme()
         translate()
+        renderBuild()
         document.addEventListener('DOMContentLoaded', reset)
     </script>
 </body>

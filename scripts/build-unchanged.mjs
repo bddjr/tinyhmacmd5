@@ -4,6 +4,8 @@ import { execSync } from 'node:child_process'
 
 const names = [
     "browser.min.js",
+    "es2026/main.js",
+    "es2026/browser.min.js",
     "README.md",
     "README-zh.md",
     "package.json",

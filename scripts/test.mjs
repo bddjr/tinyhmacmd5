@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import crypto from 'node:crypto'
 import assert from 'node:assert'
 import md5_main from "tinyhmacmd5";
+import md5_es2026 from "tinyhmacmd5/es2026";
 
 /**
  * @param {string | NodeJS.ArrayBufferView<ArrayBufferLike> | number[]} input 
@@ -99,21 +100,12 @@ function test(md5) {
     console.log()
 }
 
-console.log('test browser.min.js');
-
-const browser_min_js_Buffer = fs.readFileSync('browser.min.js');
-; (0, eval)(browser_min_js_Buffer.toString())
-//@ts-ignore
-if (typeof md5 != 'function')
-    throw Error(`browser.min.js is invalid`)
-//@ts-ignore
-test(md5)
-// delete global.md5
-
-console.log('=======================');
-console.log('test main.js');
-console.log();
-
-test(md5_main)
-
-console.log(browser_min_js_Buffer.byteLength, 'Bytes')
+assert.notEqual(md5_main, md5_es2026, 'The ES2026 subpath must resolve to a separate module')
+for (const [prefix, implementation] of /** @type {const} */ ([['', md5_main], ['es2026/', md5_es2026]])) {
+    console.log('test', prefix + 'main.js')
+    test(implementation)
+    const file = prefix + 'browser.min.js'
+    const script = fs.readFileSync(file)
+    console.log('test', file, script.byteLength, 'Bytes')
+    test(Function(script.toString() + ';return md5')())
+}

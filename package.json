@@ -7,20 +7,33 @@
   "type": "module",
   "main": "main.js",
   "types": "main.d.ts",
+  "exports": {
+    ".": {
+      "types": "./main.d.ts",
+      "default": "./main.js"
+    },
+    "./es2026": {
+      "types": "./main.d.ts",
+      "default": "./es2026/main.js"
+    },
+    "./*": "./*"
+  },
   "jsdelivr": "browser.min.js",
   "unpkg": "browser.min.js",
   "cdn": "browser.min.js",
   "files": [
     "main.js",
     "main.d.ts",
-    "browser.min.js"
+    "browser.min.js",
+    "es2026/main.js",
+    "es2026/browser.min.js"
   ],
   "homepage": "https://bddjr.github.io/tinyhmacmd5/",
   "scripts": {
-    "build": "tsc && node scripts/build.mjs && es-check es2016 --module --checkFeatures main.js browser.min.js",
+    "build": "tsc && node scripts/build.mjs && es-check es2016 --module --checkFeatures main.js browser.min.js && es-check es2026 --module --checkFeatures es2026/main.js es2026/browser.min.js",
     "build:unchanged": "node scripts/build-unchanged.mjs",
     "test": "pnpm build && pnpm test:only",
-    "test:only": "node scripts/test.mjs && node scripts/test-513MiB.mjs",
+    "test:only": "node scripts/test.mjs && node scripts/test-513MiB.mjs --both",
     "test:unchanged": "pnpm build:unchanged && pnpm test:only",
     "benchmark": "node scripts/benchmark.mjs && node scripts/test-513MiB.mjs",
     "prepublishOnly": "pnpm test:unchanged"
