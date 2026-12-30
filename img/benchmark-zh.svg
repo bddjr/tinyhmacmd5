@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="368" viewBox="0 0 932 368" role="img" aria-labelledby="title desc">
+<title id="title">基准测试结果：100 MiB 文本 MD5 与 513 MiB 字节数组</title>
+<desc id="desc">横向柱状图比较 tinyhmacmd5 与其他 JavaScript 库及 node:crypto 的耗时，附测试环境。虚线标出 tinyhmacmd5 在 100 MiB 文本测试中的耗时位置。</desc>
+<rect x="0" y="0" width="932" height="368" rx="12" fill="#ffffff"/>
+<text x="20" y="35" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#0c1322">100 MiB 文本 · MD5</text>
+<text x="20" y="69.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#48556a">实现</text>
+<text x="452" y="69.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#48556a" text-anchor="end">耗时（毫秒）</text>
+<line x1="20" y1="82.5" x2="452" y2="82.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="107" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#2154e5">tinyhmacmd5</text>
+<text x="452" y="107" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="700" fill="#2154e5" text-anchor="end">303.09</text>
+<line x1="20" y1="122.5" x2="452" y2="122.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="147" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">spark-md5</text>
+<text x="452" y="147" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">522.01</text>
+<line x1="20" y1="162.5" x2="452" y2="162.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="187" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">js-md5</text>
+<text x="452" y="187" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">478.65</text>
+<line x1="20" y1="202.5" x2="452" y2="202.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="227" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">crypto-js</text>
+<text x="452" y="227" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">1730.93</text>
+<line x1="20" y1="242.5" x2="452" y2="242.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="267" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">blueimp-md5</text>
+<text x="452" y="267" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">3830.48</text>
+<line x1="20" y1="282.5" x2="452" y2="282.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="20" y="307" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">node:crypto</text>
+<text x="452" y="307" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">130.03</text>
+<line x1="20" y1="322.5" x2="452" y2="322.5" stroke="#e2e7ef" stroke-width="1"/>
+<rect x="156" y="98" width="16.3" height="8" rx="2" fill="#2154e5"/>
+<rect x="156" y="138" width="28.073" height="8" rx="2" fill="#ccd3df"/>
+<rect x="156" y="178" width="25.741" height="8" rx="2" fill="#ccd3df"/>
+<rect x="156" y="218" width="93.088" height="8" rx="2" fill="#ccd3df"/>
+<rect x="156" y="258" width="206" height="8" rx="2" fill="#ccd3df"/>
+<rect x="156" y="298" width="6.993" height="8" rx="2" fill="#ccd3df"/>
+<line x1="172.3" y1="82" x2="172.3" y2="322" stroke="#2154e5" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="480" y="35" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#0c1322">513 MiB 字节数组 · 耗时（毫秒）</text>
+<text x="480" y="69.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#48556a">实现</text>
+<text x="812" y="69.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#48556a" text-anchor="end">MD5</text>
+<text x="912" y="69.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#48556a" text-anchor="end">HMAC-MD5</text>
+<line x1="480" y1="82.5" x2="912" y2="82.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="107" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#2154e5">tinyhmacmd5</text>
+<text x="812" y="107" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="700" fill="#2154e5" text-anchor="end">1434</text>
+<text x="912" y="107" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="700" fill="#2154e5" text-anchor="end">1432</text>
+<line x1="480" y1="122.5" x2="912" y2="122.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="147" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">node:crypto</text>
+<text x="812" y="147" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">550.555</text>
+<text x="912" y="147" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="14" font-weight="400" fill="#0c1322" text-anchor="end">548.082</text>
+<line x1="480" y1="162.5" x2="912" y2="162.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="199" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#0c1322">测试环境</text>
+<text x="480" y="233.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">CPU</text>
+<text x="558" y="233.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#0c1322">i5-10600KF</text>
+<line x1="480" y1="246.5" x2="912" y2="246.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="267.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">DRAM</text>
+<text x="558" y="267.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#0c1322">64GiB DDR4 3333MT/s</text>
+<line x1="480" y1="280.5" x2="912" y2="280.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="301.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">OS</text>
+<text x="558" y="301.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#0c1322">Windows 11 专业工作站版 25H2 26200.9974</text>
+<line x1="480" y1="314.5" x2="912" y2="314.5" stroke="#e2e7ef" stroke-width="1"/>
+<text x="480" y="335.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">Node.js</text>
+<text x="558" y="335.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#0c1322">v26.15.1</text>
+<line x1="480" y1="348.5" x2="912" y2="348.5" stroke="#e2e7ef" stroke-width="1"/>
+</svg>

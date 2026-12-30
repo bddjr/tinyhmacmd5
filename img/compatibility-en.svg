@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="658" viewBox="0 0 932 658" role="img" aria-labelledby="title desc">
+<title id="title">Browser compatibility of the tinyhmacmd5 ES2016 and ES2026 builds</title>
+<desc id="desc">Minimum desktop and mobile browser versions and release dates, estimated from MDN Browser Compatibility Data 8.1.14.</desc>
+<rect x="0" y="0" width="932" height="658" rx="12" fill="#ffffff"/>
+<text x="20" y="40" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="650" fill="#0c1322">ES2016</text>
+<text x="96" y="40" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="13" font-weight="400" fill="#48556a">tinyhmacmd5</text>
+<rect x="20" y="58" width="432" height="40" fill="#f5f7fa"/>
+<rect x="20" y="98" width="432" height="30" fill="#f5f7fa"/>
+<rect x="20" y="328" width="432" height="30" fill="#f5f7fa"/>
+<text x="32" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Browser</text>
+<text x="253.5" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322" text-anchor="middle">Min. version</text>
+<text x="383" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322" text-anchor="middle">Release date</text>
+<text x="32" y="117.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">Desktop</text>
+<text x="32" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Chrome</text>
+<g transform="translate(234.73, 140.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">52</text>
+<text x="383" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2016-07-20</text>
+<text x="32" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Edge</text>
+<g transform="translate(234.73, 180.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">79</text>
+<text x="383" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2020-01-15</text>
+<text x="32" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Firefox</text>
+<g transform="translate(234.73, 220.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">52</text>
+<text x="383" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-03-07</text>
+<text x="32" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Opera</text>
+<g transform="translate(234.73, 260.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">39</text>
+<text x="383" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2016-08-02</text>
+<text x="32" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Safari</text>
+<g transform="translate(229.025, 300.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">10.1</text>
+<text x="383" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-03-27</text>
+<text x="32" y="347.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">Mobile</text>
+<text x="32" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Chrome Android</text>
+<g transform="translate(234.73, 370.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">52</text>
+<text x="383" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2016-07-27</text>
+<text x="32" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Firefox Android</text>
+<g transform="translate(234.73, 410.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">52</text>
+<text x="383" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-03-07</text>
+<text x="32" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Opera Android</text>
+<g transform="translate(234.73, 450.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">41</text>
+<text x="383" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2016-10-25</text>
+<text x="32" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Safari iOS</text>
+<g transform="translate(229.025, 490.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">10.3</text>
+<text x="383" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-03-27</text>
+<text x="32" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Samsung Internet</text>
+<g transform="translate(238.615, 530.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">6</text>
+<text x="383" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-08-23</text>
+<text x="32" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">WebView Android</text>
+<g transform="translate(234.73, 570.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">51</text>
+<text x="383" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2016-06-08</text>
+<text x="32" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">WebView iOS</text>
+<g transform="translate(229.025, 610.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="264.5" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">10.3</text>
+<text x="383" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2017-03-27</text>
+<rect x="20.5" y="58.5" width="431" height="579" fill="none" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="98.5" x2="452" y2="98.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="128.5" x2="452" y2="128.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="168.5" x2="452" y2="168.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="208.5" x2="452" y2="208.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="248.5" x2="452" y2="248.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="288.5" x2="452" y2="288.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="328.5" x2="452" y2="328.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="358.5" x2="452" y2="358.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="398.5" x2="452" y2="398.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="438.5" x2="452" y2="438.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="478.5" x2="452" y2="478.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="518.5" x2="452" y2="518.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="558.5" x2="452" y2="558.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="20" y1="598.5" x2="452" y2="598.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="193.5" y1="58" x2="193.5" y2="638" stroke="#ccd3df" stroke-width="1"/>
+<line x1="314.5" y1="58" x2="314.5" y2="638" stroke="#ccd3df" stroke-width="1"/>
+<text x="480" y="40" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="650" fill="#0c1322">ES2026</text>
+<text x="556" y="40" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'Microsoft YaHei', monospace" font-size="13" font-weight="400" fill="#48556a">tinyhmacmd5/es2026</text>
+<rect x="480" y="58" width="432" height="40" fill="#f5f7fa"/>
+<rect x="480" y="98" width="432" height="30" fill="#f5f7fa"/>
+<rect x="480" y="328" width="432" height="30" fill="#f5f7fa"/>
+<text x="492" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Browser</text>
+<text x="713.5" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322" text-anchor="middle">Min. version</text>
+<text x="843" y="83" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322" text-anchor="middle">Release date</text>
+<text x="492" y="117.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">Desktop</text>
+<text x="492" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Chrome</text>
+<g transform="translate(690.845, 140.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">140</text>
+<text x="843" y="153" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-09-02</text>
+<text x="492" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Edge</text>
+<g transform="translate(690.845, 180.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">140</text>
+<text x="843" y="193" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-09-05</text>
+<text x="492" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Firefox</text>
+<g transform="translate(690.845, 220.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">133</text>
+<text x="843" y="233" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2024-11-26</text>
+<text x="492" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Opera</text>
+<g transform="translate(690.845, 260.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">124</text>
+<text x="843" y="273" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-11-13</text>
+<text x="492" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Safari</text>
+<g transform="translate(689.025, 300.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">18.2</text>
+<text x="843" y="313" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2024-12-11</text>
+<text x="492" y="347.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#48556a">Mobile</text>
+<text x="492" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Chrome Android</text>
+<g transform="translate(690.845, 370.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">140</text>
+<text x="843" y="383" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-09-02</text>
+<text x="492" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Firefox Android</text>
+<g transform="translate(690.845, 410.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">133</text>
+<text x="843" y="423" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2024-11-26</text>
+<text x="492" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Opera Android</text>
+<g transform="translate(694.73, 450.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">92</text>
+<text x="843" y="463" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-10-08</text>
+<text x="492" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Safari iOS</text>
+<g transform="translate(689.025, 490.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">18.2</text>
+<text x="843" y="503" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2024-12-11</text>
+<text x="492" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">Samsung Internet</text>
+<g transform="translate(694.73, 530.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">30</text>
+<text x="843" y="543" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2026-05-11</text>
+<text x="492" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">WebView Android</text>
+<g transform="translate(690.845, 570.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">140</text>
+<text x="843" y="583" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2025-09-02</text>
+<text x="492" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#0c1322">WebView iOS</text>
+<g transform="translate(689.025, 610.333) scale(0.6666666666666666)"><path d="M20 6 9 17l-5-5" fill="none" stroke="#48556a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="724.5" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#006536" text-anchor="middle">18.2</text>
+<text x="843" y="623" font-family="Inter, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#48556a" text-anchor="middle">2024-12-11</text>
+<rect x="480.5" y="58.5" width="431" height="579" fill="none" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="98.5" x2="912" y2="98.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="128.5" x2="912" y2="128.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="168.5" x2="912" y2="168.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="208.5" x2="912" y2="208.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="248.5" x2="912" y2="248.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="288.5" x2="912" y2="288.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="328.5" x2="912" y2="328.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="358.5" x2="912" y2="358.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="398.5" x2="912" y2="398.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="438.5" x2="912" y2="438.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="478.5" x2="912" y2="478.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="518.5" x2="912" y2="518.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="558.5" x2="912" y2="558.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="480" y1="598.5" x2="912" y2="598.5" stroke="#ccd3df" stroke-width="1"/>
+<line x1="653.5" y1="58" x2="653.5" y2="638" stroke="#ccd3df" stroke-width="1"/>
+<line x1="774.5" y1="58" x2="774.5" y2="638" stroke="#ccd3df" stroke-width="1"/>
+</svg>

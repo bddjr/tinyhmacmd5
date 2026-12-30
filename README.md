@@ -138,34 +138,9 @@ The theoretical range is 0 to 2⁵³ − 137 bytes. Available memory and runtime
 
 These measurements use the default ES2016 build. Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
 
-### 100 MiB text · MD5
-
-| Implementation | Time (ms) |
-| --- | ---: |
-| **tinyhmacmd5** | **303.09** |
-| js-md5 | 478.65 |
-| spark-md5 | 522.01 |
-| crypto-js | 1730.93 |
-| blueimp-md5 | 3830.48 |
-| node:crypto | 130.03 |
-
-### 513 MiB byte array
-
-| Implementation | MD5 (ms) | HMAC-MD5 (ms) |
-| --- | ---: | ---: |
-| **tinyhmacmd5** | **1434** | **1432** |
-| node:crypto | 550.555 | 548.082 |
+![Benchmark results: 100 MiB text MD5 and 513 MiB byte array, with the test environment](img/benchmark-en.svg)
 
 To balance size and speed, tinyhmacmd5 precomputes the word indices and rotation counts for all 64 MD5 steps at startup. Each 64-byte block reuses the same table.
-
-### Test environment
-
-| Component | Configuration |
-| --- | --- |
-| CPU | i5-10600KF |
-| Memory | 64 GiB DDR4 3333 MT/s |
-| OS | Windows 11 Pro for Workstations 25H2 26200.9974 |
-| Node.js | v26.15.1 |
 
 <details>
 <summary>View the original pnpm benchmark output</summary>
@@ -197,33 +172,15 @@ node:crypto MD5 timer: 550.555ms
 
 The default build uses ES2016 syntax, including the [exponentiation operator (`**`)](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Exponentiation). String inputs require [`TextEncoder`](https://developer.mozilla.org/docs/Web/API/TextEncoder).
 
-The [ES2026 entry](#choose-a-build) uses `Uint8Array.prototype.toHex()` for hex output. In Node.js, prefer the built-in `node:crypto` module.
+The [ES2026 entry](#choose-a-build) uses `Uint8Array.prototype.toHex()` for hex output.
+
+Using this library in Node.js or Bun is not recommended, because both include the built-in `node:crypto` module.
 
 ### Browser compatibility
 
 Minimum browser versions and their release dates for each build, estimated from [MDN Browser Compatibility Data](https://github.com/mdn/browser-compat-data) 8.1.14.
 
-#### Desktop
-
-| Browser | ES2016 | Release date | ES2026 | Release date |
-| --- | ---: | --- | ---: | --- |
-| Chrome | 52 | 2016-07-20 | 140 | 2025-09-02 |
-| Edge | 79 | 2020-01-15 | 140 | 2025-09-05 |
-| Firefox | 52 | 2017-03-07 | 133 | 2024-11-26 |
-| Opera | 39 | 2016-08-02 | 124 | 2025-11-13 |
-| Safari | 10.1 | 2017-03-27 | 18.2 | 2024-12-11 |
-
-#### Mobile
-
-| Browser | ES2016 | Release date | ES2026 | Release date |
-| --- | ---: | --- | ---: | --- |
-| Chrome Android | 52 | 2016-07-27 | 140 | 2025-09-02 |
-| Firefox Android | 52 | 2017-03-07 | 133 | 2024-11-26 |
-| Opera Android | 41 | 2016-10-25 | 92 | 2025-10-08 |
-| Safari iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
-| Samsung Internet | 6 | 2017-08-23 | 30 | 2026-05-11 |
-| WebView Android | 51 | 2016-06-08 | 140 | 2025-09-02 |
-| WebView iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
+![Browser compatibility of the ES2016 and ES2026 builds](img/compatibility-en.svg)
 
 ## Development
 

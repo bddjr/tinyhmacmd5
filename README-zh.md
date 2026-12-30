@@ -138,34 +138,9 @@ md5([0, 1, 127, 255, -9]);             // "47e3385934cd3e9abefb2f87c3bd4288"
 
 以下为默认 ES2016 版在项目测试机上的结果，耗时越短越好。`node:crypto` 是 Node.js 原生实现，单独作为对照，不计入纯 JavaScript 库的比较。
 
-### 100 MiB 文本 · MD5
-
-| 实现 | 耗时（毫秒） |
-| --- | ---: |
-| **tinyhmacmd5** | **303.09** |
-| js-md5 | 478.65 |
-| spark-md5 | 522.01 |
-| crypto-js | 1730.93 |
-| blueimp-md5 | 3830.48 |
-| node:crypto | 130.03 |
-
-### 513 MiB 字节数组
-
-| 实现 | MD5（毫秒） | HMAC-MD5（毫秒） |
-| --- | ---: | ---: |
-| **tinyhmacmd5** | **1434** | **1432** |
-| node:crypto | 550.555 | 548.082 |
+![基准测试结果：100 MiB 文本 MD5、513 MiB 字节数组及测试环境](img/benchmark-zh.svg)
 
 为兼顾体积与速度，库在初始化时预计算 MD5 全部 64 步的消息字索引和移位量。每处理一个 64 字节的数据块，都能复用同一张表。
-
-### 测试环境
-
-| 项目 | 配置 |
-| --- | --- |
-| CPU | i5-10600KF |
-| 内存 | 64 GiB DDR4 3333 MT/s |
-| 操作系统 | Windows 11 专业工作站版 25H2 26200.9974 |
-| Node.js | v26.15.1 |
 
 <details>
 <summary>查看 pnpm benchmark 原始输出</summary>
@@ -197,33 +172,15 @@ node:crypto MD5 timer: 550.555ms
 
 默认版本使用 ES2016 语法，包括[幂运算符（`**`）](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators/Exponentiation)。字符串输入需要 [`TextEncoder`](https://developer.mozilla.org/docs/Web/API/TextEncoder)。
 
-[ES2026 入口](#选择版本) 使用 `Uint8Array.prototype.toHex()` 输出十六进制字符串。在 Node.js 中，优先使用内置的 `node:crypto`。
+[ES2026 入口](#选择版本) 使用 `Uint8Array.prototype.toHex()` 输出十六进制字符串。
+
+不建议在 Node.js 或 Bun 中使用本库，因为它们已内置 `node:crypto`。
 
 ### 浏览器兼容性
 
 下表列出两个浏览器脚本的最低支持版本及其发布日期，依据 [MDN 浏览器兼容性数据](https://github.com/mdn/browser-compat-data) 8.1.14 推算。
 
-#### 桌面端
-
-| 浏览器 | ES2016 | 发布日期 | ES2026 | 发布日期 |
-| --- | ---: | --- | ---: | --- |
-| Chrome | 52 | 2016-07-20 | 140 | 2025-09-02 |
-| Edge | 79 | 2020-01-15 | 140 | 2025-09-05 |
-| Firefox | 52 | 2017-03-07 | 133 | 2024-11-26 |
-| Opera | 39 | 2016-08-02 | 124 | 2025-11-13 |
-| Safari | 10.1 | 2017-03-27 | 18.2 | 2024-12-11 |
-
-#### 移动端
-
-| 浏览器 | ES2016 | 发布日期 | ES2026 | 发布日期 |
-| --- | ---: | --- | ---: | --- |
-| Chrome Android | 52 | 2016-07-27 | 140 | 2025-09-02 |
-| Firefox Android | 52 | 2017-03-07 | 133 | 2024-11-26 |
-| Opera Android | 41 | 2016-10-25 | 92 | 2025-10-08 |
-| Safari iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
-| Samsung Internet | 6 | 2017-08-23 | 30 | 2026-05-11 |
-| WebView Android | 51 | 2016-06-08 | 140 | 2025-09-02 |
-| WebView iOS | 10.3 | 2017-03-27 | 18.2 | 2024-12-11 |
+![ES2016 与 ES2026 版本的浏览器兼容性](img/compatibility-zh.svg)
 
 ## 本地开发
 

@@ -319,7 +319,8 @@
         .bench thead th { color: var(--muted); text-align: right; font-size: 13px; white-space: nowrap; }
         .bench th:first-child { text-align: left; }
         .bench .highlight > * { color: var(--accent); font-weight: 700; }
-        .bench .bar { width: 100%; padding: 0 18px; }
+        .bench .bar { position: relative; width: 100%; --bar-pad: 18px; padding: 0 var(--bar-pad); }
+        .bench .bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--bar-pad) + (100% - var(--bar-pad) * 2) * var(--reference, 0)); border-left: 1px dashed var(--accent); opacity: .7; pointer-events: none; }
         .bar::before { content: ""; display: block; height: 8px; border-radius: 2px; background: var(--border); width: var(--elapsed); }
         .highlight .bar::before { background: var(--accent); }
         .bench td:last-child { white-space: nowrap; }
@@ -420,7 +421,7 @@
             nav.row { gap: 14px; }
             .languages { padding-left: 0; border: 0; }
             .themes { margin-left: -10px; }
-            .bench .bar { padding: 0 8px; }
+            .bench .bar { --bar-pad: 8px; }
             .bench td, .bench th { font-size: 13px; }
             .section-title { align-items: flex-start; flex-direction: column; }
             pre { padding: 16px; font-size: 13px; }
@@ -734,6 +735,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 </span>
             </div>
             <p><span data-zh="两个版本都使用">Both builds use the </span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation#browser_compatibility" data-zh="幂运算符（**）">exponentiation operator (**)</a><span data-zh="，字符串输入需要 "> and need </span><a href="https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder#browser_compatibility">TextEncoder</a><span data-zh="。ES2026 版还需要 "> for string input. ES2026 also requires </span><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex#browser_compatibility">Uint8Array.prototype.toHex()</a><span data-zh="。">.</span></p>
+            <p><span data-zh="不建议在 Node.js 或 Bun 中使用本库，因为它们已内置 ">Using this library in Node.js or Bun is not recommended, because both include the built-in </span><code>node:crypto</code><span data-zh="。"> module.</span></p>
             <div class="compat-grid">
                 <table id="compat-es2016">
                     <caption>ES2016 <code>tinyhmacmd5</code></caption>
@@ -1261,6 +1263,7 @@ md5(Uint8Array.of(1, 2, 3), null, true);
         for (const [index, bar] of bars.entries()) {
             bar.style.setProperty('--elapsed', times[index] / longest * 100 + '%')
         }
+        bars[0].closest('.bench').style.setProperty('--reference', times[0] / longest)
 
         function showTheme() {
             root.classList.toggle('dark', theme.value === 'auto' ? systemDark.matches : theme.value === 'dark')
