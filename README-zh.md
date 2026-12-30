@@ -4,7 +4,7 @@
 
 用纯 JavaScript 实现 MD5 和 HMAC-MD5，小巧、快速、可靠。
 
-[项目网站](https://bddjr.github.io/tinyhmacmd5/) · [快速上手](#快速上手) · [API](#api) · [基准测试](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
+[项目网站](https://bddjr.github.io/tinyhmacmd5/) · [基准测试](#benchmark) · [快速上手](#快速上手) · [API](#api) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
 
 - **小巧**：[`browser.min.js`](browser.min.js) 仅 **899 字节**。零运行时依赖，可直接嵌入脚本。
 - **快速**：在[基准测试](#benchmark)中，计算 100 MiB 文本的 MD5 用时 **303.09 ms**，比另外四款参测的纯 JavaScript 库节省 36.7%–92.1% 的时间。
@@ -12,6 +12,40 @@
 
 > [!WARNING]
 > MD5 已不适合安全敏感场景。请勿用于存储密码、数字签名或证书验证。
+
+## Benchmark
+
+以下为默认 ES2016 版在项目测试机上的结果，耗时越短越好。`node:crypto` 是 Node.js 原生实现，单独作为对照，不计入纯 JavaScript 库的比较。
+
+![基准测试结果：100 MiB 文本 MD5、513 MiB 字节数组及测试环境](img/benchmark-zh.svg)
+
+为兼顾体积与速度，库在初始化时预计算 MD5 全部 64 步的消息字索引和移位量。每处理一个 64 字节的数据块，都能复用同一张表。
+
+<details>
+<summary>查看 pnpm benchmark 原始输出</summary>
+
+```text
+> pnpm benchmark
+$ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
+Data length: 104857600 chars (100MiB)
+--------------------------------------------------
+tinyhmacmd5     : 303.09 ms
+spark-md5       : 522.01 ms
+js-md5          : 478.65 ms
+crypto-js       : 1730.93 ms
+blueimp-md5     : 3830.48 ms
+node:crypto     : 130.03 ms
+--------------------------------------------------
+✅ All pure JS implementations match node:crypto result.
+
+--- Pure 513MiB Test (No prior small tests) ---
+tinyhmacmd5 HMAC-MD5 timer: 1.432s
+node:crypto HMAC-MD5 timer: 548.082ms
+tinyhmacmd5 MD5 timer: 1.434s
+node:crypto MD5 timer: 550.555ms
+```
+
+</details>
 
 ## 快速上手
 
@@ -133,40 +167,6 @@ md5([0, 1, 127, 255, -9]);             // "47e3385934cd3e9abefb2f87c3bd4288"
 ### 输入长度
 
 理论输入范围为 0 到 2⁵³ − 137 字节。实际可处理的大小受运行环境的数组长度限制和可用内存影响。[大输入测试](scripts/test-513MiB.mjs) 使用 513 MiB 随机数据，覆盖 512 MiB 边界以上的情况。
-
-## Benchmark
-
-以下为默认 ES2016 版在项目测试机上的结果，耗时越短越好。`node:crypto` 是 Node.js 原生实现，单独作为对照，不计入纯 JavaScript 库的比较。
-
-![基准测试结果：100 MiB 文本 MD5、513 MiB 字节数组及测试环境](img/benchmark-zh.svg)
-
-为兼顾体积与速度，库在初始化时预计算 MD5 全部 64 步的消息字索引和移位量。每处理一个 64 字节的数据块，都能复用同一张表。
-
-<details>
-<summary>查看 pnpm benchmark 原始输出</summary>
-
-```text
-> pnpm benchmark
-$ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
-Data length: 104857600 chars (100MiB)
---------------------------------------------------
-tinyhmacmd5     : 303.09 ms
-spark-md5       : 522.01 ms
-js-md5          : 478.65 ms
-crypto-js       : 1730.93 ms
-blueimp-md5     : 3830.48 ms
-node:crypto     : 130.03 ms
---------------------------------------------------
-✅ All pure JS implementations match node:crypto result.
-
---- Pure 513MiB Test (No prior small tests) ---
-tinyhmacmd5 HMAC-MD5 timer: 1.432s
-node:crypto HMAC-MD5 timer: 548.082ms
-tinyhmacmd5 MD5 timer: 1.434s
-node:crypto MD5 timer: 550.555ms
-```
-
-</details>
 
 ## 运行环境
 

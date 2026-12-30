@@ -4,7 +4,7 @@ English | [简体中文](README-zh.md)
 
 A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
-[Website](https://bddjr.github.io/tinyhmacmd5/) · [Quick start](#quick-start) · [API](#api) · [Benchmarks](#benchmark) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
+[Website](https://bddjr.github.io/tinyhmacmd5/) · [Benchmarks](#benchmark) · [Quick start](#quick-start) · [API](#api) · [npm](https://www.npmjs.com/package/tinyhmacmd5)
 
 - **Tiny**: [`browser.min.js`](browser.min.js) is only **899 Bytes**. No runtime dependencies. Embed it directly in your script.
 - **Fast**: In our [benchmark](#benchmark), hashing 100 MiB of text took **303.09 ms**, 36.7%–92.1% less time than the four other pure JavaScript libraries tested.
@@ -12,6 +12,40 @@ A tiny, fast and reliable implementation of MD5 and HMAC-MD5 for JavaScript.
 
 > [!WARNING]
 > MD5 is cryptographically broken. Do not use it for password storage, digital signatures or certificate verification.
+
+## Benchmark
+
+These measurements use the default ES2016 build. Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
+
+![Benchmark results: 100 MiB text MD5 and 513 MiB byte array, with the test environment](img/benchmark-en.svg)
+
+To balance size and speed, tinyhmacmd5 precomputes the word indices and rotation counts for all 64 MD5 steps at startup. Each 64-byte block reuses the same table.
+
+<details>
+<summary>View the original pnpm benchmark output</summary>
+
+```text
+> pnpm benchmark
+$ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
+Data length: 104857600 chars (100MiB)
+--------------------------------------------------
+tinyhmacmd5     : 303.09 ms
+spark-md5       : 522.01 ms
+js-md5          : 478.65 ms
+crypto-js       : 1730.93 ms
+blueimp-md5     : 3830.48 ms
+node:crypto     : 130.03 ms
+--------------------------------------------------
+✅ All pure JS implementations match node:crypto result.
+
+--- Pure 513MiB Test (No prior small tests) ---
+tinyhmacmd5 HMAC-MD5 timer: 1.432s
+node:crypto HMAC-MD5 timer: 548.082ms
+tinyhmacmd5 MD5 timer: 1.434s
+node:crypto MD5 timer: 550.555ms
+```
+
+</details>
 
 ## Quick start
 
@@ -133,40 +167,6 @@ md5([0, 1, 127, 255, -9]);             // "47e3385934cd3e9abefb2f87c3bd4288"
 ### Input length
 
 The theoretical range is 0 to 2⁵³ − 137 bytes. Available memory and runtime array limits determine the practical maximum. The [large-input test](scripts/test-513MiB.mjs) uses 513 MiB of random data to check both algorithms beyond the 512 MiB boundary.
-
-## Benchmark
-
-These measurements use the default ES2016 build. Lower times are better. The native Node.js implementation, `node:crypto`, is shown for reference and excluded from the pure JavaScript comparison.
-
-![Benchmark results: 100 MiB text MD5 and 513 MiB byte array, with the test environment](img/benchmark-en.svg)
-
-To balance size and speed, tinyhmacmd5 precomputes the word indices and rotation counts for all 64 MD5 steps at startup. Each 64-byte block reuses the same table.
-
-<details>
-<summary>View the original pnpm benchmark output</summary>
-
-```text
-> pnpm benchmark
-$ node scripts/benchmark.mjs && node scripts/test-513MiB.mjs
-Data length: 104857600 chars (100MiB)
---------------------------------------------------
-tinyhmacmd5     : 303.09 ms
-spark-md5       : 522.01 ms
-js-md5          : 478.65 ms
-crypto-js       : 1730.93 ms
-blueimp-md5     : 3830.48 ms
-node:crypto     : 130.03 ms
---------------------------------------------------
-✅ All pure JS implementations match node:crypto result.
-
---- Pure 513MiB Test (No prior small tests) ---
-tinyhmacmd5 HMAC-MD5 timer: 1.432s
-node:crypto HMAC-MD5 timer: 548.082ms
-tinyhmacmd5 MD5 timer: 1.434s
-node:crypto MD5 timer: 550.555ms
-```
-
-</details>
 
 ## Runtime support
 
