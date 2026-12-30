@@ -11,7 +11,7 @@
     <meta name="color-scheme" content="light dark">
     <script id="es2026-script">{let e=Int32Array,r=Uint8Array,t=33686018,n=new e(128).map((e,r)=>(e=r>>4)<4?2**32*Math.sin(~r%Math.PI):7-(7331865331/e>>8*r&3)+r%4*5.4|311%~e*r-932/e%9<<28),f=new r(n.buffer)[40]?e=>e:e=>e.reverse(),o=(e,r)=>f(new e(f(r).buffer)),a=(r,f,o=8,a=121*t/15,w=68*t^a,s=e.of(~w,~a,w,a),h=r.length)=>{for(r[h-1]=f/2**29,r[(f-f%4)/4]|=128<<(r[h-2]=f<<3);o<h;o+=16){let{0:e,1:t,2:f,3:h}=s;for(w=0;w<64;t=0|(e<<a|e>>>32-a)+(e=h,h=f,f=t))a=n[64+w],e-=n[w++]-(f^(w>32?w>48?t|~h:t^h:w>16?h&(t^f):~t&(f^h)))-r[o+(a>>28)];s[0]+=e,s[1]+=t,s[2]+=f,s[3]+=h}return s},w=(t,n,f=n+((typeof t)[2]>"o"?t=(new TextEncoder).encode(t):t).length,a=new r(f+72-(f+8&63)))=>[o(e,a,a.set(t,n)),f];var md5=(n,f,s)=>{var h=f!=h,[l,u]=w(n,64*h);if(h){for([f,n]=w(f,0),(h=new e(32)).set(n>64?a(f,n):f),n=16;n;)l[--n]=53*t^(h[n]^=46*t);h.set(a(l,u),16),u=80}return h=o(r,a(h||l,u)),s?h:h.toHex()}}</script>
     <!-- Both standalone scripts declare md5. Keep the first before loading the default. -->
-    <script>const md5ES2026 = md5</script>
+    <script>const md5ES2026 = md5;</script>
     <script id="browser-script">{let e=Int32Array,r=Uint8Array,t=33686018,n=new e(128).map((e,r)=>(e=r>>4)<4?2**32*Math.sin(~r%Math.PI):7-(7331865331/e>>8*r&3)+r%4*5.4|311%~e*r-932/e%9<<28),f=new r(n.buffer)[40]?e=>e:e=>e.reverse(),o=(e,r)=>f(new e(f(r).buffer)),a=(r,f,o=8,a=121*t/15,w=68*t^a,s=e.of(~w,~a,w,a),u=r.length)=>{for(r[u-1]=f/2**29,r[(f-f%4)/4]|=128<<(r[u-2]=f<<3);o<u;o+=16){let{0:e,1:t,2:f,3:u}=s;for(w=0;w<64;t=0|(e<<a|e>>>32-a)+(e=u,u=f,f=t))a=n[64+w],e-=n[w++]-(f^(w>32?w>48?t|~u:t^u:w>16?u&(t^f):~t&(f^u)))-r[o+(a>>28)];s[0]+=e,s[1]+=t,s[2]+=f,s[3]+=u}return s},w=(t,n,f=n+((typeof t)[2]>"o"?t=(new TextEncoder).encode(t):t).length,a=new r(f+72-(f+8&63)))=>[o(e,a,a.set(t,n)),f];var md5=(n,f,s)=>{var u=f!=u,[d,h]=w(n,64*u);if(u){for([f,n]=w(f,0),(u=new e(32)).set(n>64?a(f,n):f),n=16;n;)d[--n]=53*t^(u[n]^=46*t);u.set(a(d,h),16),h=80}return u=o(r,a(u||d,h)),s?u:u.reduce((e,r)=>(r<16?e+0:e)+r.toString(16),"")}}</script>
     <style>
         :root {
@@ -201,7 +201,7 @@
         .run { width: 100%; height: 46px; margin-top: 14px; border-radius: 8px; background: var(--action); color: white; justify-content: center; gap: 9px; font-weight: 600; }
         .run:enabled:hover { background: var(--hover); color: white; }
         .run:active { transform: translateY(1px); }
-        #demo, #usage, #compatibility { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+        #demo, #usage, #compatibility, #license { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
         article p, dd { color: var(--muted); line-height: 1.75; }
         article a { display: inline; font-size: inherit; color: var(--accent); }
         article a:hover { text-decoration: underline; }
@@ -395,7 +395,7 @@
             .source-view { justify-self: center; font-size: 14px; }
             .guide { grid-template-columns: minmax(0, 1fr); }
             .section-title { flex-wrap: wrap; gap: 6px; }
-            #demo, #usage, #compatibility { margin-top: 32px; padding-top: 26px; }
+            #demo, #usage, #compatibility, #license { margin-top: 32px; padding-top: 26px; }
             .compat-grid { grid-template-columns: 1fr; gap: 22px; }
             .section-title h2, article h2 { font-size: 21px; }
             header nav a span { display: none; }
@@ -783,6 +783,10 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                 </table>
             </div>
             <p><span data-zh="数据来源：">Source: </span><a href="https://github.com/mdn/browser-compat-data" target="_blank" rel="noopener">MDN Browser Compatibility Data 8.1.14</a></p>
+        </article>
+        <article id="license" aria-labelledby="license-title">
+            <h2 id="license-title" data-zh="许可证">License</h2>
+            <p><span data-zh="本项目通过 ">This project is released into the public domain under the </span><a href="https://unlicense.org" target="_blank" rel="noopener">Unlicense</a><span data-zh=" 发布到公共领域。">.</span></p>
         </article>
         <div id="notice" role="status"></div>
         <noscript>Enable JavaScript to calculate hashes. 请启用 JavaScript。</noscript>
