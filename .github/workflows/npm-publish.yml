@@ -21,10 +21,20 @@ jobs:
           check-latest: true
           registry-url: https://registry.npmjs.org/
 
+      - name: Verify tag matches package version
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const expected = `refs/tags/v${require('./package.json').version}`
+          if (process.env.GITHUB_REF !== expected) {
+            console.error(`Expected ${expected}, got ${process.env.GITHUB_REF}`)
+            process.exit(1)
+          }
+          NODE
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: "11"
+          version: "12"
 
       - run: pnpm i
 
