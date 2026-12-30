@@ -342,7 +342,8 @@
         .compat-grid th[scope="rowgroup"] { padding-block: 6px; color: var(--muted); font-size: 13px; background: var(--well); }
         .compat-grid td { text-align: center; white-space: nowrap; }
         .compat-grid td:nth-child(2) { color: var(--supported); }
-        .compat-grid td svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; color: var(--muted); }
+        .compat-version { display: inline-flex; align-items: center; gap: 6px; }
+        .compat-grid td svg { width: 16px; height: 16px; color: var(--muted); transform: translateY(0.1em); }
         .compat-grid time { color: var(--muted); }
         .compat-grid tbody tr:hover { background: var(--well); }
         .compat-key { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--supported); }
@@ -442,7 +443,7 @@
         }
         @media (max-width: 410px) {
             .compat-grid th, .compat-grid td { padding-inline: 4px; font-size: 12px; }
-            .compat-grid td svg { margin-right: 3px; }
+            .compat-version { gap: 3px; }
             .intro-actions svg { display: none; }
             .intro-actions a { padding-inline: 3px; }
         }
@@ -739,21 +740,21 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                     <thead><tr><th scope="col" data-zh="浏览器">Browser</th><th scope="col" data-zh="最低版本">Min. version</th><th scope="col" data-zh="发布日期">Release date</th></tr></thead>
                     <tbody>
                         <tr><th scope="rowgroup" colspan="3" data-zh="桌面端">Desktop</th></tr>
-                        <tr><th scope="row">Chrome</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2016-07-20">2016-07-20</time></td></tr>
-                        <tr><th scope="row">Edge</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>79</td><td><time datetime="2020-01-15">2020-01-15</time></td></tr>
-                        <tr><th scope="row">Firefox</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
-                        <tr><th scope="row">Opera</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>39</td><td><time datetime="2016-08-02">2016-08-02</time></td></tr>
-                        <tr><th scope="row">Safari</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.1</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                        <tr><th scope="row">Chrome</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>52</span></td><td><time datetime="2016-07-20">2016-07-20</time></td></tr>
+                        <tr><th scope="row">Edge</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>79</span></td><td><time datetime="2020-01-15">2020-01-15</time></td></tr>
+                        <tr><th scope="row">Firefox</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>52</span></td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
+                        <tr><th scope="row">Opera</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>39</span></td><td><time datetime="2016-08-02">2016-08-02</time></td></tr>
+                        <tr><th scope="row">Safari</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>10.1</span></td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
                     </tbody>
                     <tbody>
                         <tr><th scope="rowgroup" colspan="3" data-zh="移动端">Mobile</th></tr>
-                        <tr><th scope="row">Chrome Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2016-07-27">2016-07-27</time></td></tr>
-                        <tr><th scope="row">Firefox Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>52</td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
-                        <tr><th scope="row">Opera Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>41</td><td><time datetime="2016-10-25">2016-10-25</time></td></tr>
-                        <tr><th scope="row">Safari iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
-                        <tr><th scope="row">Samsung Internet</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>6</td><td><time datetime="2017-08-23">2017-08-23</time></td></tr>
-                        <tr><th scope="row">WebView Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>51</td><td><time datetime="2016-06-08">2016-06-08</time></td></tr>
-                        <tr><th scope="row">WebView iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                        <tr><th scope="row">Chrome Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>52</span></td><td><time datetime="2016-07-27">2016-07-27</time></td></tr>
+                        <tr><th scope="row">Firefox Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>52</span></td><td><time datetime="2017-03-07">2017-03-07</time></td></tr>
+                        <tr><th scope="row">Opera Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>41</span></td><td><time datetime="2016-10-25">2016-10-25</time></td></tr>
+                        <tr><th scope="row">Safari iOS</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</span></td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
+                        <tr><th scope="row">Samsung Internet</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>6</span></td><td><time datetime="2017-08-23">2017-08-23</time></td></tr>
+                        <tr><th scope="row">WebView Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>51</span></td><td><time datetime="2016-06-08">2016-06-08</time></td></tr>
+                        <tr><th scope="row">WebView iOS</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>10.3</span></td><td><time datetime="2017-03-27">2017-03-27</time></td></tr>
                     </tbody>
                 </table>
                 <table id="compat-es2026">
@@ -761,21 +762,21 @@ md5(Uint8Array.of(1, 2, 3), null, true);
                     <thead><tr><th scope="col" data-zh="浏览器">Browser</th><th scope="col" data-zh="最低版本">Min. version</th><th scope="col" data-zh="发布日期">Release date</th></tr></thead>
                     <tbody>
                         <tr><th scope="rowgroup" colspan="3" data-zh="桌面端">Desktop</th></tr>
-                        <tr><th scope="row">Chrome</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
-                        <tr><th scope="row">Edge</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-05">2025-09-05</time></td></tr>
-                        <tr><th scope="row">Firefox</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>133</td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
-                        <tr><th scope="row">Opera</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>124</td><td><time datetime="2025-11-13">2025-11-13</time></td></tr>
-                        <tr><th scope="row">Safari</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                        <tr><th scope="row">Chrome</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>140</span></td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">Edge</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>140</span></td><td><time datetime="2025-09-05">2025-09-05</time></td></tr>
+                        <tr><th scope="row">Firefox</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>133</span></td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
+                        <tr><th scope="row">Opera</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>124</span></td><td><time datetime="2025-11-13">2025-11-13</time></td></tr>
+                        <tr><th scope="row">Safari</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</span></td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
                     </tbody>
                     <tbody>
                         <tr><th scope="rowgroup" colspan="3" data-zh="移动端">Mobile</th></tr>
-                        <tr><th scope="row">Chrome Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
-                        <tr><th scope="row">Firefox Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>133</td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
-                        <tr><th scope="row">Opera Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>92</td><td><time datetime="2025-10-08">2025-10-08</time></td></tr>
-                        <tr><th scope="row">Safari iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
-                        <tr><th scope="row">Samsung Internet</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>30</td><td><time datetime="2026-05-11">2026-05-11</time></td></tr>
-                        <tr><th scope="row">WebView Android</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>140</td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
-                        <tr><th scope="row">WebView iOS</th><td><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                        <tr><th scope="row">Chrome Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>140</span></td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">Firefox Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>133</span></td><td><time datetime="2024-11-26">2024-11-26</time></td></tr>
+                        <tr><th scope="row">Opera Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>92</span></td><td><time datetime="2025-10-08">2025-10-08</time></td></tr>
+                        <tr><th scope="row">Safari iOS</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</span></td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
+                        <tr><th scope="row">Samsung Internet</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>30</span></td><td><time datetime="2026-05-11">2026-05-11</time></td></tr>
+                        <tr><th scope="row">WebView Android</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>140</span></td><td><time datetime="2025-09-02">2025-09-02</time></td></tr>
+                        <tr><th scope="row">WebView iOS</th><td><span class="compat-version"><svg aria-hidden="true"><use href="#support-check"/></svg>18.2</span></td><td><time datetime="2024-12-11">2024-12-11</time></td></tr>
                     </tbody>
                 </table>
             </div>
